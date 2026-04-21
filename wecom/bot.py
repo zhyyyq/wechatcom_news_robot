@@ -8,15 +8,8 @@ from dataclasses import dataclass
 from aibot import WSClient, WSClientOptions
 from aibot.types import MessageType
 
+from config import WeComBotConfig
 from utils.logger import logger
-
-
-@dataclass
-class WeComBotConfig:
-    """企业微信机器人配置"""
-    bot_id: str = ""
-    bot_secret: str = ""
-    timeout: int = 30
 
 
 class WeComBot:
@@ -130,15 +123,15 @@ class WeComBot:
         if not self._client or not self._client.is_connected:
             logger.error("WebSocket未连接")
             return False
-        
+
         try:
             if chatid:
                 self._executor.submit(self._send_async,
                     self._client.send_message(
                         chatid=chatid,
                         body={
-                            "msgtype": "markdown",
-                            "markdown": {"content": content}
+                            "msgtype": "text",
+                            "text": {"content": content}
                         }
                     )
                 )

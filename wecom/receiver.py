@@ -1,10 +1,8 @@
 """企业微信消息接收模块"""
 import hashlib
-import time
 import xml.etree.ElementTree as ET
 from typing import Optional, Dict
-from functools import wraps
-from flask import request, jsonify, abort
+from flask import request, abort
 
 from utils.logger import logger
 

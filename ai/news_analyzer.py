@@ -1,15 +1,11 @@
 """AI新闻分析模块 - MiniMax版本"""
-from typing import List
+from typing import List, Optional
 from openai import OpenAI
 
 from utils.logger import logger
 from crawler.news_crawler import NewsItem
 
-
-class NewsAnalyzer:
-    """MiniMax AI新闻分析器"""
-    
-    SYSTEM_PROMPT = """你是一个专业的新闻编辑，负责从新闻列表中提取关键信息，生成简洁的新闻日报。
+SYSTEM_PROMPT = """你是一个专业的新闻编辑，负责从新闻列表中提取关键信息，生成简洁的新闻日报。
 
 请严格按照以下格式输出新闻摘要（不要输出任何思考过程）：
 
@@ -28,10 +24,16 @@ class NewsAnalyzer:
 3. 语言简洁专业，适合企业传播
 4. 按重要性排序
 5. 如果新闻数量少于3条，说明"今日新闻较少"
-7. 要指出消息出处（如来源媒体或机构或网站）
-6. 不要输出任何思考过程、think标签或内心独白
+6. 要指出消息出处（如来源媒体或机构或网站）
+7. 不要输出任何思考过程、think标签或内心独白
 """
+
+
+class NewsAnalyzer:
+    """MiniMax AI新闻分析器"""
     
+    SYSTEM_PROMPT = SYSTEM_PROMPT
+
     def __init__(self, api_key: str, model: str = "MiniMax-Text-01",
                  base_url: str = "https://api.minimax.chat/v1",
                  temperature: float = 0.7):
@@ -51,19 +53,22 @@ class NewsAnalyzer:
         try:
             logger.info("开始调用MiniMax AI分析新闻...")
             
+            messages = [
+                {"role": "system", "content": self.SYSTEM_PROMPT},
+                {"role": "user", "content": f"以下为最新的新闻列表：\n\n{news_content}"}
+            ]
+            if user_prompt:
+                messages.append({"role": "user", "content": f"完成用户的需求：{user_prompt}"})
+
             response = self.client.chat.completions.create(
                 model=self.model,
-                messages=[
-                    {"role": "system", "content": self.SYSTEM_PROMPT},
-                    {"role": "user", "content": f"以下为最新的新闻列表：\n\n{news_content}"},
-                    {"role": "user", "content": f"完成用户的需求：{user_prompt}"} if user_prompt else {}
-                ],
+                messages=messages,
                 temperature=self.temperature
             )
-            
+
             result = response.choices[0].message.content
-            # remove think
-            result = result[result.find("</think>") +8:] if "</think>" in result else result
+            if "</think>" in result:
+                result = result.split("</think>", 1)[1]
             logger.info("MiniMax AI新闻分析完成")
             return result
             
@@ -79,8 +84,11 @@ class NewsAnalyzer:
         return self.analyze_news(news_content)
 
 
-def create_analyzer(config) -> NewsAnalyzer:
+def create_analyzer(config) -> Optional[NewsAnalyzer]:
     """根据配置创建分析器"""
+    if not config.api_key:
+        logger.warning("未配置AI API Key")
+        return None
     return NewsAnalyzer(
         api_key=config.api_key,
         model=config.model,

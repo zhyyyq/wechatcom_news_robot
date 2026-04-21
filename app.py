@@ -49,14 +49,11 @@ def health():
 wecom_bot = None
 analyzer = None
 
-# 任务状态跟踪
-task_status = {}
-# 新闻缓存 (key: hash, value: (timestamp, news_list))
-news_cache = {"data": [], "timestamp": 0}
-NEWS_CACHE_TTL = 300  # 5分钟缓存
+task_status: dict = {}
+news_cache: dict = {"data": [], "timestamp": 0}
+NEWS_CACHE_TTL = 300
 
-if config.ai.api_key:
-    analyzer = create_analyzer(config.ai)
+analyzer = create_analyzer(config.ai) if config.ai.api_key else None
 
 
 def handle_message(msg: dict):
@@ -134,11 +131,13 @@ def _send_news(chatid: str = None, user_prompt: str = "", task_id: str = None, s
         
         if not news:
             wecom_bot.send_markdown("⚠️ 暂未获取到新闻，请稍后重试", chatid)
-            if task_id:
-                task_status[task_id]["status"] = "failed"
+            _update_task_status(task_id, "failed")
             return
-        
-        # 根据用户提示过滤来源
+
+        if not analyzer:
+            _send_raw_news(chatid, news)
+            return
+
         filtered_news = _filter_news(news, user_prompt)
         
         status_msg = f"📥 已获取 {len(news)} 条新闻"
@@ -147,7 +146,13 @@ def _send_news(chatid: str = None, user_prompt: str = "", task_id: str = None, s
         wecom_bot.send_markdown(status_msg + "，正在并行分析...", chatid)
         
         if task_id:
-            task_status[task_id] = {"status": "analyzing", "chatid": chatid, "progress": f"分析中 0/{len(filtered_news)}", "total": len(filtered_news), "completed": 0}
+            task_status[task_id] = {
+                "status": "analyzing",
+                "chatid": chatid,
+                "progress": f"分析中 0/{len(filtered_news)}",
+                "total": len(filtered_news),
+                "completed": 0
+            }
         
         # 合并小任务：按内容长度分批，每批最多3000字符
         MAX_CHARS_PER_BATCH = 30000
@@ -175,32 +180,31 @@ def _send_news(chatid: str = None, user_prompt: str = "", task_id: str = None, s
         
         logger.info(f"合并为 {len(batches)} 个批次，每批最多{MAX_CHARS_PER_BATCH} chars")
         
-        # 并行AI分析批次
         res = []
         completed = 0
-        with ThreadPoolExecutor(max_workers=min(len(batches), 8)) as executor:
-            future_to_batch = {executor.submit(analyzer.analyze_news, content, user_prompt): names for batch, content, names in batches}
+        max_workers = min(len(batches), 8)
+        with ThreadPoolExecutor(max_workers=max_workers) as executor:
+            future_to_batch = {
+                executor.submit(analyzer.analyze_news, content, user_prompt): names
+                for batch, content, names in batches
+            }
             for future in as_completed(future_to_batch):
                 try:
                     result = future.result(timeout=120)
                     res.append(result)
                     completed += 1
-                    if task_id:
-                        task_status[task_id]["completed"] = completed
-                        task_status[task_id]["progress"] = f"分析中 {completed}/{len(batches)}"
+                    _update_task_status(task_id, "analyzing", completed=completed, total=len(batches))
                     wecom_bot.send_text(f"✅ {future_to_batch[future]} ({completed}/{len(batches)})", chatid)
                 except Exception as e:
                     logger.error(f"批次分析失败: {e}")
         
         if not res:
             wecom_bot.send_markdown("⚠️ 新闻分析失败，请稍后重试", chatid)
-            if task_id:
-                task_status[task_id]["status"] = "failed"
+            _update_task_status(task_id, "failed")
             return
-        
+
         wecom_bot.send_markdown("📝 正在生成日报...", chatid)
-        if task_id:
-            task_status[task_id]["progress"] = "生成日报"
+        _update_task_status(task_id, "analyzing", progress="生成日报")
         
         # 汇总分析
         summary_prompt = f"用户提示: {user_prompt}" if user_prompt else ""
@@ -210,30 +214,48 @@ def _send_news(chatid: str = None, user_prompt: str = "", task_id: str = None, s
             report = f"📅 {datetime.now().strftime('%Y-%m-%d %H:%M')} 自动日报\n" + report
         
         wecom_bot.send_markdown(report, chatid)
-        
-        if task_id:
-            task_status[task_id]["status"] = "completed"
-            task_status[task_id]["progress"] = "完成"
-        
+        _update_task_status(task_id, "completed", progress="完成")
+
     except Exception as e:
         logger.error(f"发送新闻失败: {e}")
         wecom_bot.send_markdown(f"⚠️ 服务异常: {str(e)[:100]}", chatid)
-        if task_id:
-            task_status[task_id]["status"] = "error"
-            task_status[task_id]["error"] = str(e)
+        _update_task_status(task_id, "error", error=str(e))
 
 
-def _get_cached_news():
+def _update_task_status(task_id: str, status: str = None, progress: str = None, **kwargs):
+    """更新任务状态"""
+    if task_id and task_id in task_status:
+        if status:
+            task_status[task_id]["status"] = status
+        if progress:
+            task_status[task_id]["progress"] = progress
+        task_status[task_id].update(kwargs)
+
+
+def _send_raw_news(chatid: str, news: List[NewsItem]):
+    """无AI分析时直接发送新闻列表"""
+    if not news:
+        wecom_bot.send_markdown("⚠️ 暂未获取到新闻", chatid)
+        return
+
+    lines = ["📰 新闻汇总"]
+    for item in news[:10]:
+        lines.append(f"\n【{item.source}】{item.title}")
+        lines.append(f"{item.content[:150]}...")
+
+    wecom_bot.send_markdown("\n".join(lines), chatid)
+
+
+def _get_cached_news() -> List[NewsItem]:
     """获取新闻（带缓存）"""
     global news_cache
     now = time.time()
     if news_cache["data"] and (now - news_cache["timestamp"]) < NEWS_CACHE_TTL:
         logger.info(f"使用缓存新闻 {len(news_cache['data'])} 条")
         return news_cache["data"]
-    
+
     news = crawl()
     if news:
-        # 去重
         seen = set()
         unique_news = []
         for item in news:
@@ -272,9 +294,12 @@ def _scheduled_task():
     """定时任务"""
     logger.info("触发定时新闻推送")
     task_id = f"scheduled_{int(time.time())}"
-    task_status[task_id] = {"status": "scheduled", "chatid": "broadcast", "progress": "定时任务开始"}
+    task_status[task_id] = {
+        "status": "scheduled",
+        "chatid": "broadcast",
+        "progress": "定时任务开始"
+    }
     _send_news(chatid=None, user_prompt="", task_id=task_id, scheduled=True)
-
 
 
 @app.route("/api/sources", methods=["GET"])
@@ -284,7 +309,7 @@ def list_sources():
 
 
 @app.route("/api/sources/<source_name>/toggle", methods=["POST"])
-def toggle_source(source_name):
+def toggle_source(source_name: str):
     """开关新闻源"""
     for s in config.news_sources:
         if s.name == source_name:
@@ -301,11 +326,24 @@ def refresh_cache():
     return jsonify({"code": 0, "msg": "缓存已刷新"})
 
 
+def _setup_signal_handlers():
+    """设置信号处理器"""
+    def handle_signal(signum, frame):
+        logger.info(f"收到信号 {signum}，正在关闭...")
+        if scheduler:
+            scheduler.shutdown(wait=False)
+        if wecom_bot:
+            wecom_bot.stop()
+        sys.exit(0)
+
+    signal.signal(signal.SIGINT, handle_signal)
+    signal.signal(signal.SIGTERM, handle_signal)
+
+
 scheduler = None
 
 if __name__ == "__main__":
-    signal.signal(signal.SIGINT, lambda s, f: sys.exit(0))
-    signal.signal(signal.SIGTERM, lambda s, f: sys.exit(0))
+    _setup_signal_handlers()
     
     logger.info("启动新闻机器人")
     

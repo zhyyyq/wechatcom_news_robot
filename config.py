@@ -89,7 +89,7 @@ class AppConfig:
             ]
 
 
-def load_config():
+def load_config() -> AppConfig:
     cfg = AppConfig(
         host=os.getenv("HOST", "0.0.0.0"),
         port=int(os.getenv("PORT", "5000")),
