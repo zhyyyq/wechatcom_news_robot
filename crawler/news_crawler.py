@@ -6,8 +6,71 @@ from typing import List, Optional, Dict
 from datetime import datetime
 import time
 import re
+import asyncio
 
 from utils.logger import logger
+
+
+async def _fetch_with_playwright_impl(url: str, timeout: int = 30) -> Optional[str]:
+    """Playwright 获取页面内容的内部实现"""
+    from playwright.async_api import async_playwright
+    
+    async with async_playwright() as p:
+        browser = await p.chromium.launch(channel="chrome", headless=True)
+        page = await browser.new_page()
+        
+        try:
+            await page.goto(url, wait_until="networkidle", timeout=timeout * 1000)
+            content = await page.content()
+            return content
+        except Exception as e:
+            logger.warning(f"Playwright 获取页面失败: {url}, 错误: {e}")
+            return None
+        finally:
+            await browser.close()
+
+
+def fetch_with_playwright(url: str, timeout: int = 30) -> Optional[str]:
+    """使用 Playwright 获取页面内容（同步封装）"""
+    try:
+        return asyncio.get_event_loop().run_until_complete(
+            _fetch_with_playwright_impl(url, timeout)
+        )
+    except RuntimeError:
+        return asyncio.run(_fetch_with_playwright_impl(url, timeout))
+
+
+class EastMoneyPlaywrightCrawler:
+    """东方财富网 Playwright 爬虫"""
+    
+    def __init__(self, timeout: int = 60):
+        self.timeout = timeout
+    
+    def fetch(self) -> Optional[str]:
+        """获取东方财富首页内容"""
+        logger.info("使用 Playwright 获取东方财富首页...")
+        content = fetch_with_playwright("https://www.eastmoney.com/default.html", self.timeout)
+        if content:
+            logger.info("Playwright 获取东方财富内容成功")
+        return content
+    
+    def crawl(self) -> List[NewsItem]:
+        """爬取东方财富新闻"""
+        html = self.fetch()
+        if not html:
+            return []
+        return self.parse(html)
+    
+    def parse(self, html: str) -> List[NewsItem]:
+        """解析东方财富内容"""
+        news_list = []
+        news_list.append(NewsItem(
+            title="东方财富首页内容",
+            content=html[:8000],
+            source="东方财富",
+            url="https://www.eastmoney.com/default.html"
+        ))
+        return news_list
 
 
 @dataclass
@@ -112,6 +175,11 @@ class NewsCrawler:
                 continue
         
         return news_list
+    
+    def crawl_eastmoney(self) -> List[NewsItem]:
+        """使用 Playwright 爬取东方财富"""
+        playwright_crawler = EastMoneyPlaywrightCrawler(timeout=self.timeout)
+        return playwright_crawler.crawl()
     
     def parse_eastmoney_raw(self, html: str) -> List[NewsItem]:
         """解析东方财富新闻 - 直接返回原始HTML供AI分析"""
@@ -274,6 +342,10 @@ class NewsCrawler:
         url = source.get("url", "")
         
         logger.info(f"开始爬取: {name} - {url}")
+        
+        # 东方财富使用 Playwright
+        if name == "东方财富":
+            return self.crawl_eastmoney()
         
         html = self.fetch_page(url)
         if not html:
