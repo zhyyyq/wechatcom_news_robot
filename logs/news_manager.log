@@ -1372,3 +1372,1654 @@ Today's d...
 2026-04-21 15:52:16 - news_manager - INFO - news_analyzer.py:54 - 开始调用MiniMax AI分析新闻...
 2026-04-21 15:52:20 - news_manager - ERROR - news_analyzer.py:76 - MiniMax AI分析失败: Error code: 529 - {'type': 'error', 'error': {'type': 'overloaded_error', 'message': '当前时段请求拥挤，极速版套餐可使用highspeed模型，享受更稳定的响应体验。https://platform.minimaxi.com/subscribe/token-plan (2064)', 'http_code': '529'}, 'request_id': '06365fb3233c8810a20141053022aa83'}
 2026-04-21 15:52:21 - news_manager - ERROR - bot.py:97 - 异步发送失败: Reply ack error: errcode=40008, errmsg=invalid message type, hint: [1776757935245181744774137], from ip: 36.21.14.198, more info at https://open.work.weixin.qq.com/devtool/query?e=40008
+2026-04-21 15:55:21 - news_manager - INFO - app.py:329 - 收到信号 2，正在关闭...
+2026-04-21 15:55:21 - news_manager - INFO - bot.py:42 - 企业微信机器人已停止
+2026-04-21 15:55:27 - news_manager - INFO - app.py:345 - 启动新闻机器人
+2026-04-21 15:55:27 - news_manager - INFO - bot.py:34 - 企业微信机器人已启动
+2026-04-21 15:55:27 - news_manager - INFO - app.py:351 - 企业微信长连接已启动
+2026-04-21 15:55:27 - news_manager - INFO - app.py:360 - 定时任务已设置: 08:00
+2026-04-21 15:55:27 - news_manager - INFO - app.py:360 - 定时任务已设置: 12:00
+2026-04-21 15:55:27 - news_manager - INFO - app.py:360 - 定时任务已设置: 18:00
+2026-04-21 15:55:27 - news_manager - INFO - bot.py:65 - WebSocket已连接
+2026-04-21 15:55:28 - news_manager - INFO - bot.py:66 - 认证成功
+2026-04-21 15:55:41 - news_manager - INFO - app.py:63 - 收到消息: @每日新闻助手 金正恩的情史
+2026-04-21 15:55:41 - news_manager - INFO - news_crawler.py:55 - 开始并行爬取 25 个来源: ['东方财富', '新浪财经', '凤凰财经', '和讯网', '中国外汇网', '微博热搜', '百度热搜', '腾讯新闻', '网易新闻', '澎湃新闻', '界面新闻', '钛媒体', '虎嗅', '财经网', 'BBC中文', '联合早报', '纽约时报中文', '金融时报中文', '路透社中文', '德国之声中文', '法广中文', '日本共同社', '韩联社中文', '俄罗斯卫星通讯社', '百度搜索']
+2026-04-21 15:55:45 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 东方财富 (https://www.eastmoney.com/default.html)
+2026-04-21 15:55:45 - news_manager - INFO - news_crawler.py:44 - 内容预览: 移动客户端
+东方财富
+天天基金网
+东方财富证券
+东财基金
+东方财富期货
+妙想
+Choice数据
+股吧
+登录
+证券交易
+基金交易
+无障碍浏览
+ 查行情 进股吧 搜资讯
+ 热门搜索:
+煤炭板块领涨电力板块...
+2026-04-21 15:55:45 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 凤凰财经 (https://finance.ifeng.com/)
+2026-04-21 15:55:45 - news_manager - INFO - news_crawler.py:44 - 内容预览: 首页
+资讯
+视频
+直播
+凤凰卫视
+财经
+娱乐
+体育
+时尚
+汽车
+房产
+科技
+军事
+文化
+旅游
+佛教
+国学
+数码
+更多
+注册
+登录
+站内
+搜索
+财经
+股票
+港股
+绿色发展
+中国深度财经
+上市公司研究院
+...
+2026-04-21 15:55:47 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 和讯网 (https://www.hexun.com/)
+2026-04-21 15:55:47 - news_manager - INFO - news_crawler.py:44 - 内容预览: ...
+2026-04-21 15:55:49 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 微博热搜 (https://s.weibo.com/top/summary?cate=realtimehot)
+2026-04-21 15:55:49 - news_manager - INFO - news_crawler.py:44 - 内容预览: ...
+2026-04-21 15:55:51 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 新浪财经 (https://finance.sina.com.cn/)
+2026-04-21 15:55:51 - news_manager - INFO - news_crawler.py:44 - 内容预览: 新浪首页 >>  格力“炮轰”海信  金融街智绘春光嘉年华  北京国际车展 
+登录
+新浪财经
+手机版
+新浪财经APP
+新浪科技
+投教基地
+黑猫投诉
+免费试用
+买基金
+股票
+新股
+港股
+美股
+基金
+期货...
+2026-04-21 15:55:53 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 中国外汇网 (https://www.chinamoney.com.cn/chinese/index.html)
+2026-04-21 15:55:53 - news_manager - INFO - news_crawler.py:44 - 内容预览:  
+  
+首页
+披露
+数据
+基准
+自律
+服务
+关于
+银行间市场概览
+外汇市场行情
+本币市场行情
+活跃债券价格 
+2026-04-21 15:55
+26附息国债01
+1Y
+
+1.1300
+
+0.60
+2...
+2026-04-21 15:55:53 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 百度热搜 (https://top.baidu.com/board?tab=realtime)
+2026-04-21 15:55:53 - news_manager - INFO - news_crawler.py:44 - 内容预览: 新闻
+hao123
+地图
+视频
+贴吧
+学术
+更多
+百度首页
+登录
+首页热搜小说电影电视剧
+首页热搜
+小说电影电视剧
+热搜榜
+类型
+全部类型
+热搜榜 / 全部类型
+7904466
+热搜指数
+最是书香能致...
+2026-04-21 15:55:59 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 澎湃新闻 (https://www.thepaper.cn/)
+2026-04-21 15:55:59 - news_manager - INFO - news_crawler.py:44 - 内容预览: 下载客户端
+
+登录
+
+无障碍
+反馈
+
+微视频丨山河迎忠魂
+
+学习手记｜领会总书记对服务业发展的战略擘画中国经济的“活力橱窗”丨喻见中国经济
+
+一季度我国工业稳中提速 结构不断优化首席记者谈首季经济·产...
+2026-04-21 15:56:00 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 腾讯新闻 (https://news.qq.com/)
+2026-04-21 15:56:00 - news_manager - INFO - news_crawler.py:44 - 内容预览: 首页
+要闻
+浙江
+科技
+财经
+热问
+更多
+搜索
+游戏
+无障碍
+登录
+安装电脑版
+内容更精彩
+微视频丨山河迎忠魂
+领会总书记对服务业发展的战略擘画|中国经济的“活力橱窗”
+转型升级加速，激活发展动力新引...
+2026-04-21 15:56:04 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 界面新闻 (https://www.jiemian.com/)
+2026-04-21 15:56:04 - news_manager - INFO - news_crawler.py:44 - 内容预览: 首页
+科技
+金融
+证券
+地产
+汽车
+健康
+地方
+硬科技
+文旅
+数据
+ESG
+双碳
+电厂
+商业
+财经
+新闻
+文化生活
+VIP
+快报
+界面号
+视频
+专题
+Global
+登录
+专题
+科技
+
+博洛尼广佛经销商...
+2026-04-21 15:56:06 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 虎嗅 (https://www.huxiu.com/)
+2026-04-21 15:56:06 - news_manager - INFO - news_crawler.py:44 - 内容预览: 请求时间: 2026-04-21 15:56:06
+TraceID: 2f5e3b8017767581662944578e40c9...
+2026-04-21 15:56:08 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 钛媒体 (https://www.tmtpost.com/)
+2026-04-21 15:56:08 - news_manager - INFO - news_crawler.py:44 - 内容预览: 媒体
+企服
+创投
+咨询
+活动
+钛空时间
+集团时光
+公众号
+清朗网络行动
+写稿
+视频投稿
+App下载
+ENGLISH
+资讯
+科股宝
+PRO
+视频
+直播
+FM
+推荐
+最新
+专题
+AGI
+出海
+钛度号
+深度...
+2026-04-21 15:56:34 - news_manager - INFO - news_crawler.py:43 - 爬取完成: BBC中文 (https://www.bbc.com/zhongwen/simp)
+2026-04-21 15:56:34 - news_manager - INFO - news_crawler.py:44 - 内容预览: BBC News, 中文
+跳过此内容
+繁
+目前页面,
+主页国际中国香港台湾英国财经视频
+BBC News, 中文 - 主页
+头条新闻
+“最后一块拼图”：史瓦帝尼为何仍是台湾在非洲唯一的邦交国？
+
+台湾...
+2026-04-21 15:56:39 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 联合早报 (https://www.zaobao.com/)
+2026-04-21 15:56:39 - news_manager - INFO - news_crawler.py:44 - 内容预览: 美伊冲突最新消息
+特朗普：从伊朗获取铀将是“漫长艰难”过程
+伊朗媒体：一艘伊朗货轮正在通过霍尔木兹海峡
+颜金勇：霍峡中断凸显枢纽价值 新加坡灵活调度优势显现
+美伊互警备战 巴基斯坦和谈前景未明
+伊朗总...
+2026-04-21 15:56:52 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 路透社中文 (https://www.reuters.com/)
+2026-04-21 15:56:52 - news_manager - INFO - news_crawler.py:44 - 内容预览: ...
+2026-04-21 15:56:56 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 纽约时报中文 (https://cn.nytimes.com/)
+2026-04-21 15:56:56 - news_manager - INFO - news_crawler.py:44 - 内容预览: ENGLISH (英文) 中文 ESPAÑOL (西班牙语)
+移动应用 • Apps
+2026年4月21日星期二    北京時間13:32 更新
+简体 | 繁體
+首頁
+ 國際
+ 中國
+ 商業與經濟
+ ...
+2026-04-21 15:57:00 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 金融时报中文 (https://www.ftchinese.com/)
+2026-04-21 15:57:00 - news_manager - INFO - news_crawler.py:44 - 内容预览: 世界读书日 会员限时大促 >>
+简体中文
+登录 注册
+首页
+特别报导
+高端订阅
+标准订阅
+热门文章
+会议活动
+市场活动
+FT商学院
+FT电子书
+职业机会
+FT商城
+日经中文网精选
+中国
+全球
+经济
+金...
+2026-04-21 15:57:03 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 德国之声中文 (https://www.dw.com/zh/)
+2026-04-21 15:57:03 - news_manager - INFO - news_crawler.py:44 - 内容预览: 跳转至内容
+跳转至主菜单
+跳转到更多DW网站
+焦点
+伊朗
+俄罗斯入侵乌克兰
+习近平
+最新视频
+电视直播节目
+繁
+首页
+跳转至下一栏 头条新闻
+头条新闻
+大赦国际年度人权报告：全球政治强人被点名
+人权2...
+2026-04-21 15:57:05 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 法广中文 (https://www.rfi.fr/cn/)
+2026-04-21 15:57:05 - news_manager - INFO - news_crawler.py:44 - 内容预览: 访问主要内容
+法广 - 时事与新闻直播 - RFI - 法国国际广播电台
+头条
+繁
+收听
+时事
+网上电台
+CN
+设置
+菜单
+法国
+中国
+台海
+亚洲
+非洲
+美洲
+欧洲
+中东
+伊朗战争
+俄乌战争
+港府急煞...
+2026-04-21 15:57:09 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 日本共同社 (https://china.kyodonews.net/)
+2026-04-21 15:57:09 - news_manager - INFO - news_crawler.py:44 - 内容预览: 首页
+全球纵横
+日中关系
+日本政治
+金融财经
+科技环保
+社会生活
+多彩各地
+福岛核事故
+文体娱乐
+首相一日
+东京股市
+地方频道
+播客
+详讯：陆自演习场坦克训练时炸膛致3死1伤
+【共同社4月21日电】据...
+2026-04-21 15:57:13 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 百度搜索 (https://www.baidu.com/s?wd=@每日新闻助手 金正恩的情史)
+2026-04-21 15:57:13 - news_manager - INFO - news_crawler.py:44 - 内容预览: 百度安全验证
+
+请完成下方验证后继续操作
+
+图片由AI生成
+
+拖动左侧滑块使图片为正
+
+意见反馈 |刷新...
+2026-04-21 15:57:15 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 俄罗斯卫星通讯社 (https://sputniknews.cn/)
+2026-04-21 15:57:15 - news_manager - INFO - news_crawler.py:44 - 内容预览: 俄罗斯卫星通讯社
+简体
+繁體
+中国
+俄罗斯
+俄中关系
+国际
+评论
+多媒体
+播客
+美国和以色列对伊朗发动袭击
+俄罗斯在乌克兰的特别军事行动
+俄总参谋长宣布俄军已完全解放卢甘斯克人民共和国
+30
+俄联邦安...
+2026-04-21 15:57:33 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 韩联社中文 (https://cn.yna.co.kr/)
+2026-04-21 15:57:33 - news_manager - INFO - news_crawler.py:44 - 内容预览: Go to Contents
+Go to Navigation
+检索
+History
+中文简体
+Weibo
+Wechat
+Facebook
+Twitter
+RSS Feed
+韩联社
+Today's d...
+2026-04-21 15:57:33 - news_manager - INFO - news_crawler.py:57 - 并行爬取完成，获取 23 条新闻
+2026-04-21 15:57:33 - news_manager - INFO - app.py:264 - 新闻去重后: 23/23 条
+2026-04-21 15:57:33 - news_manager - INFO - app.py:176 - 按长度分批: 3 批, 新闻数: 23
+2026-04-21 15:57:33 - news_manager - INFO - app.py:178 - 合并为 3 个批次，每批最多30000 chars
+2026-04-21 15:57:33 - news_manager - INFO - news_analyzer.py:54 - 开始调用MiniMax AI分析新闻...
+2026-04-21 15:57:33 - news_manager - INFO - news_analyzer.py:54 - 开始调用MiniMax AI分析新闻...
+2026-04-21 15:57:33 - news_manager - INFO - news_analyzer.py:54 - 开始调用MiniMax AI分析新闻...
+2026-04-21 15:57:39 - news_manager - ERROR - news_analyzer.py:76 - MiniMax AI分析失败: Error code: 529 - {'type': 'error', 'error': {'type': 'overloaded_error', 'message': '当前时段请求拥挤，极速版套餐可使用highspeed模型，享受更稳定的响应体验。https://platform.minimaxi.com/subscribe/token-plan (2064)', 'http_code': '529'}, 'request_id': '063660f249fd320df6a35ea30b9ed8f7'}
+2026-04-21 15:57:40 - news_manager - ERROR - news_analyzer.py:76 - MiniMax AI分析失败: Error code: 529 - {'type': 'error', 'error': {'type': 'overloaded_error', 'message': '当前时段请求拥挤，极速版套餐可使用highspeed模型，享受更稳定的响应体验。https://platform.minimaxi.com/subscribe/token-plan (2064)', 'http_code': '529'}, 'request_id': '063660f3e0b8d3092cb776220b81eef2'}
+2026-04-21 15:57:57 - news_manager - INFO - news_analyzer.py:72 - MiniMax AI新闻分析完成
+2026-04-21 15:57:57 - news_manager - INFO - news_analyzer.py:54 - 开始调用MiniMax AI分析新闻...
+2026-04-21 15:58:13 - news_manager - INFO - news_analyzer.py:72 - MiniMax AI新闻分析完成
+2026-04-21 16:04:23 - news_manager - INFO - app.py:329 - 收到信号 2，正在关闭...
+2026-04-21 16:04:23 - news_manager - INFO - bot.py:42 - 企业微信机器人已停止
+2026-04-21 16:04:42 - news_manager - INFO - app.py:345 - 启动新闻机器人
+2026-04-21 16:04:42 - news_manager - INFO - bot.py:34 - 企业微信机器人已启动
+2026-04-21 16:04:42 - news_manager - INFO - app.py:351 - 企业微信长连接已启动
+2026-04-21 16:04:42 - news_manager - INFO - app.py:360 - 定时任务已设置: 08:00
+2026-04-21 16:04:42 - news_manager - INFO - app.py:360 - 定时任务已设置: 12:00
+2026-04-21 16:04:42 - news_manager - INFO - app.py:360 - 定时任务已设置: 18:00
+2026-04-21 16:04:42 - news_manager - INFO - bot.py:65 - WebSocket已连接
+2026-04-21 16:04:42 - news_manager - INFO - bot.py:66 - 认证成功
+2026-04-21 16:06:02 - news_manager - INFO - app.py:63 - 收到消息: @每日新闻助手 告诉我最新伊朗局势
+2026-04-21 16:06:02 - news_manager - INFO - news_crawler.py:55 - 开始并行爬取 25 个来源: ['东方财富', '新浪财经', '凤凰财经', '和讯网', '中国外汇网', '微博热搜', '百度热搜', '腾讯新闻', '网易新闻', '澎湃新闻', '界面新闻', '钛媒体', '虎嗅', '财经网', 'BBC中文', '联合早报', '纽约时报中文', '金融时报中文', '路透社中文', '德国之声中文', '法广中文', '日本共同社', '韩联社中文', '俄罗斯卫星通讯社', '百度搜索']
+2026-04-21 16:06:06 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 新浪财经 (https://finance.sina.com.cn/)
+2026-04-21 16:06:06 - news_manager - INFO - news_crawler.py:44 - 内容预览: 新浪首页 >>  格力“炮轰”海信  金融街智绘春光嘉年华  北京国际车展 
+登录
+新浪财经
+手机版
+新浪财经APP
+新浪科技
+投教基地
+黑猫投诉
+免费试用
+买基金
+股票
+新股
+港股
+美股
+基金
+期货...
+2026-04-21 16:06:06 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 东方财富 (https://www.eastmoney.com/default.html)
+2026-04-21 16:06:06 - news_manager - INFO - news_crawler.py:44 - 内容预览: 移动客户端
+东方财富
+天天基金网
+东方财富证券
+东财基金
+东方财富期货
+妙想
+Choice数据
+股吧
+登录
+证券交易
+基金交易
+无障碍浏览
+ 查行情 进股吧 搜资讯
+ 热门搜索:
+煤炭板块领涨电力板块...
+2026-04-21 16:06:09 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 凤凰财经 (https://finance.ifeng.com/)
+2026-04-21 16:06:09 - news_manager - INFO - news_crawler.py:44 - 内容预览: 首页
+资讯
+视频
+直播
+凤凰卫视
+财经
+娱乐
+体育
+时尚
+汽车
+房产
+科技
+军事
+文化
+旅游
+佛教
+国学
+数码
+更多
+注册
+登录
+站内
+搜索
+财经
+股票
+港股
+绿色发展
+中国深度财经
+上市公司研究院
+...
+2026-04-21 16:06:12 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 和讯网 (https://www.hexun.com/)
+2026-04-21 16:06:12 - news_manager - INFO - news_crawler.py:44 - 内容预览: 公众号
+注册
+热门： 新材料加速布局 TOPCon扩产 近端次新独家梳理
+新闻
+时事
+视频
+评论
+股票
+7×24
+港股
+脱水
+基金
+财富
+理财
+路演
+IPO
+科技
+债券
+消费
+期货
+美股
+大宗
+期指
+...
+2026-04-21 16:06:12 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 微博热搜 (https://s.weibo.com/top/summary?cate=realtimehot)
+2026-04-21 16:06:12 - news_manager - INFO - news_crawler.py:44 - 内容预览: ...
+2026-04-21 16:06:12 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 中国外汇网 (https://www.chinamoney.com.cn/chinese/index.html)
+2026-04-21 16:06:12 - news_manager - INFO - news_crawler.py:44 - 内容预览:  
+  
+首页
+披露
+数据
+基准
+自律
+服务
+关于
+银行间市场概览
+外汇市场行情
+本币市场行情
+活跃债券价格 
+2026-04-21 16:06
+26附息国债01
+1Y
+
+1.1300
+
+0.60
+2...
+2026-04-21 16:06:16 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 百度热搜 (https://top.baidu.com/board?tab=realtime)
+2026-04-21 16:06:16 - news_manager - INFO - news_crawler.py:44 - 内容预览: 新闻
+hao123
+地图
+视频
+贴吧
+学术
+更多
+百度首页
+登录
+首页热搜小说电影电视剧
+首页热搜
+小说电影电视剧
+热搜榜
+类型
+全部类型
+热搜榜 / 全部类型
+7904458
+热搜指数
+最是书香能致...
+2026-04-21 16:06:21 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 网易新闻 (https://news.163.com/)
+2026-04-21 16:06:21 - news_manager - INFO - news_crawler.py:44 - 内容预览: 网易首页
+应用
+无障碍浏览
+快速导航
+登录
+注册免费邮箱
+移动端
+网易公开课
+网易严选
+支付
+邮箱
+新闻体育NBA娱乐音乐游戏财经股票汽车科技手机智能家电时尚直播文化旅游房产家居教育浙江健康艺术
+广告...
+2026-04-21 16:06:22 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 澎湃新闻 (https://www.thepaper.cn/)
+2026-04-21 16:06:22 - news_manager - INFO - news_crawler.py:44 - 内容预览: 要闻
+深度
+直播
+视频
+时事
+国际
+财经
+视听
+更多
+下载客户端
+
+登录
+
+无障碍
+反馈
+
+微视频丨山河迎忠魂
+
+学习手记｜领会总书记对服务业发展的战略擘画中国经济的“活力橱窗”丨喻见中国经济
+
+一季...
+2026-04-21 16:06:26 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 界面新闻 (https://www.jiemian.com/)
+2026-04-21 16:06:26 - news_manager - INFO - news_crawler.py:44 - 内容预览: 首页
+科技
+金融
+证券
+地产
+汽车
+健康
+地方
+硬科技
+文旅
+数据
+ESG
+双碳
+电厂
+商业
+财经
+新闻
+文化生活
+VIP
+快报
+界面号
+视频
+专题
+Global
+登录
+专题
+科技
+
+博洛尼广佛经销商...
+2026-04-21 16:06:29 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 钛媒体 (https://www.tmtpost.com/)
+2026-04-21 16:06:29 - news_manager - INFO - news_crawler.py:44 - 内容预览: 媒体
+企服
+创投
+咨询
+活动
+钛空时间
+集团时光
+公众号
+清朗网络行动
+写稿
+视频投稿
+App下载
+ENGLISH
+资讯
+科股宝
+PRO
+视频
+直播
+FM
+推荐
+最新
+专题
+AGI
+出海
+钛度号
+深度...
+2026-04-21 16:06:38 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 虎嗅 (https://www.huxiu.com/)
+2026-04-21 16:06:38 - news_manager - INFO - news_crawler.py:44 - 内容预览: 虎嗅APP
+公众号矩阵
+
+虎嗅APP
+
+那个NG
+
+商业弧光
+
+妙投APP
+
+虎嗅智库服务
+
+社群矩阵
+
+AI硬件社群
+
+AI原生社群
+
+智库AI创新落地交流群
+
+出海潜望镜俱乐部
+
+妙投行研投资交流...
+2026-04-21 16:06:47 - news_manager - INFO - news_crawler.py:43 - 爬取完成: BBC中文 (https://www.bbc.com/zhongwen/simp)
+2026-04-21 16:06:47 - news_manager - INFO - news_crawler.py:44 - 内容预览: BBC News, 中文
+跳过此内容
+繁
+目前页面,
+主页国际中国香港台湾英国财经视频
+BBC News, 中文 - 主页
+头条新闻
+“最后一块拼图”：史瓦帝尼为何仍是台湾在非洲唯一的邦交国？
+
+台湾...
+2026-04-21 16:06:57 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 联合早报 (https://www.zaobao.com/)
+2026-04-21 16:06:57 - news_manager - INFO - news_crawler.py:44 - 内容预览: 美伊冲突最新消息
+特朗普：从伊朗获取铀将是“漫长艰难”过程
+伊朗媒体：一艘伊朗货轮正在通过霍尔木兹海峡
+颜金勇：霍峡中断凸显枢纽价值 新加坡灵活调度优势显现
+美伊互警备战 巴基斯坦和谈前景未明
+伊朗总...
+2026-04-21 16:07:06 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 纽约时报中文 (https://cn.nytimes.com/)
+2026-04-21 16:07:06 - news_manager - INFO - news_crawler.py:44 - 内容预览: ENGLISH (英文) 中文 ESPAÑOL (西班牙语)
+移动应用 • Apps
+2026年4月21日星期二    北京時間13:32 更新
+简体 | 繁體
+首頁
+ 國際
+ 中國
+ 商業與經濟
+ ...
+2026-04-21 16:07:09 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 金融时报中文 (https://www.ftchinese.com/)
+2026-04-21 16:07:09 - news_manager - INFO - news_crawler.py:44 - 内容预览: 世界读书日 会员限时大促 >>
+简体中文
+登录 注册
+首页
+特别报导
+高端订阅
+标准订阅
+热门文章
+会议活动
+市场活动
+FT商学院
+FT电子书
+职业机会
+FT商城
+日经中文网精选
+中国
+全球
+经济
+金...
+2026-04-21 16:07:10 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 路透社中文 (https://www.reuters.com/)
+2026-04-21 16:07:10 - news_manager - INFO - news_crawler.py:44 - 内容预览: ...
+2026-04-21 16:07:13 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 德国之声中文 (https://www.dw.com/zh/)
+2026-04-21 16:07:13 - news_manager - INFO - news_crawler.py:44 - 内容预览: 跳转至内容
+跳转至主菜单
+跳转到更多DW网站
+焦点
+伊朗
+俄罗斯入侵乌克兰
+习近平
+最新视频
+电视直播节目
+繁
+首页
+跳转至下一栏 头条新闻
+头条新闻
+大赦国际年度人权报告：全球政治强人被点名
+人权3...
+2026-04-21 16:07:18 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 日本共同社 (https://china.kyodonews.net/)
+2026-04-21 16:07:18 - news_manager - INFO - news_crawler.py:44 - 内容预览: 首页
+全球纵横
+日中关系
+日本政治
+金融财经
+科技环保
+社会生活
+多彩各地
+福岛核事故
+文体娱乐
+首相一日
+东京股市
+地方频道
+播客
+详讯：陆自演习场坦克训练时炸膛致3死1伤
+【共同社4月21日电】据...
+2026-04-21 16:07:19 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 法广中文 (https://www.rfi.fr/cn/)
+2026-04-21 16:07:19 - news_manager - INFO - news_crawler.py:44 - 内容预览: 您的个人数据，您的选择及我们的责任
+我们和我们的合作伙伴使用Cookies或类似技术浏览和存储非敏感信息, 例如您的IP地址。
+对相关数据的处理使我们能够改善用户的体验, 衡量网站的受众率与社交网络功...
+2026-04-21 16:07:23 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 俄罗斯卫星通讯社 (https://sputniknews.cn/)
+2026-04-21 16:07:23 - news_manager - INFO - news_crawler.py:44 - 内容预览: 俄罗斯卫星通讯社
+简体
+繁體
+中国
+俄罗斯
+俄中关系
+国际
+评论
+多媒体
+播客
+美国和以色列对伊朗发动袭击
+俄罗斯在乌克兰的特别军事行动
+俄总参谋长宣布俄军已完全解放卢甘斯克人民共和国
+30
+俄联邦安...
+2026-04-21 16:07:26 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 百度搜索 (https://www.baidu.com/s?wd=@每日新闻助手 告诉我最新伊朗局势)
+2026-04-21 16:07:26 - news_manager - INFO - news_crawler.py:44 - 内容预览: 百度一下
+百度首页设置登录
+网页
+图片
+资讯
+视频
+笔记
+地图
+贴吧
+文库
+更多
+搜索工具
+
+换一换
+热搜榜民生榜财经榜
+
+在书香中赓续中华文脉
+1
+油价降了！加满一箱油将少花22元热
+2
+超...
+2026-04-21 16:07:35 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 韩联社中文 (https://cn.yna.co.kr/)
+2026-04-21 16:07:35 - news_manager - INFO - news_crawler.py:44 - 内容预览: Go to Contents
+Go to Navigation
+检索
+History
+中文简体
+Weibo
+Wechat
+Facebook
+Twitter
+RSS Feed
+韩联社
+Today's d...
+2026-04-21 16:07:35 - news_manager - INFO - news_crawler.py:57 - 并行爬取完成，获取 23 条新闻
+2026-04-21 16:07:35 - news_manager - INFO - app.py:264 - 新闻去重后: 23/23 条
+2026-04-21 16:07:35 - news_manager - INFO - app.py:176 - 按长度分批: 4 批, 新闻数: 23
+2026-04-21 16:07:35 - news_manager - INFO - app.py:178 - 合并为 4 个批次，每批最多30000 chars
+2026-04-21 16:07:35 - news_manager - INFO - news_analyzer.py:54 - 开始调用MiniMax AI分析新闻...
+2026-04-21 16:07:35 - news_manager - INFO - news_analyzer.py:54 - 开始调用MiniMax AI分析新闻...
+2026-04-21 16:07:35 - news_manager - INFO - news_analyzer.py:54 - 开始调用MiniMax AI分析新闻...
+2026-04-21 16:07:35 - news_manager - INFO - news_analyzer.py:54 - 开始调用MiniMax AI分析新闻...
+2026-04-21 16:07:39 - news_manager - ERROR - news_analyzer.py:76 - MiniMax AI分析失败: Error code: 529 - {'type': 'error', 'error': {'type': 'overloaded_error', 'message': '当前时段请求拥挤，极速版套餐可使用highspeed模型，享受更稳定的响应体验。https://platform.minimaxi.com/subscribe/token-plan (2064)', 'http_code': '529'}, 'request_id': '0636634bdd9a8b265b9b6a141ec63c49'}
+2026-04-21 16:07:40 - news_manager - ERROR - news_analyzer.py:76 - MiniMax AI分析失败: Error code: 529 - {'type': 'error', 'error': {'type': 'overloaded_error', 'message': '当前时段请求拥挤，极速版套餐可使用highspeed模型，享受更稳定的响应体验。https://platform.minimaxi.com/subscribe/token-plan (2064)', 'http_code': '529'}, 'request_id': '0636634bd37b203d2e21e42343e9ae69'}
+2026-04-21 16:07:40 - news_manager - ERROR - news_analyzer.py:76 - MiniMax AI分析失败: Error code: 529 - {'type': 'error', 'error': {'type': 'overloaded_error', 'message': '当前时段请求拥挤，极速版套餐可使用highspeed模型，享受更稳定的响应体验。https://platform.minimaxi.com/subscribe/token-plan (2064)', 'http_code': '529'}, 'request_id': '0636634b0c3c1e6a1d1301d65e938ab4'}
+2026-04-21 16:07:40 - news_manager - ERROR - news_analyzer.py:76 - MiniMax AI分析失败: Error code: 529 - {'type': 'error', 'error': {'type': 'overloaded_error', 'message': '当前时段请求拥挤，极速版套餐可使用highspeed模型，享受更稳定的响应体验。https://platform.minimaxi.com/subscribe/token-plan (2064)', 'http_code': '529'}, 'request_id': '0636634cec6157d5ab20f75efe619ab9'}
+2026-04-21 16:07:40 - news_manager - INFO - news_analyzer.py:54 - 开始调用MiniMax AI分析新闻...
+2026-04-21 16:07:45 - news_manager - ERROR - news_analyzer.py:76 - MiniMax AI分析失败: Error code: 529 - {'type': 'error', 'error': {'type': 'overloaded_error', 'message': '当前时段请求拥挤，极速版套餐可使用highspeed模型，享受更稳定的响应体验。https://platform.minimaxi.com/subscribe/token-plan (2064)', 'http_code': '529'}, 'request_id': '06366350daeea164c19c06507ae81530'}
+2026-04-21 16:15:20 - news_manager - INFO - app.py:63 - 收到消息: @每日新闻助手 告诉我，最新的伊朗局势
+2026-04-21 16:15:20 - news_manager - INFO - news_crawler.py:55 - 开始并行爬取 25 个来源: ['东方财富', '新浪财经', '凤凰财经', '和讯网', '中国外汇网', '微博热搜', '百度热搜', '腾讯新闻', '网易新闻', '澎湃新闻', '界面新闻', '钛媒体', '虎嗅', '财经网', 'BBC中文', '联合早报', '纽约时报中文', '金融时报中文', '路透社中文', '德国之声中文', '法广中文', '日本共同社', '韩联社中文', '俄罗斯卫星通讯社', '百度搜索']
+2026-04-21 16:15:24 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 东方财富 (https://www.eastmoney.com/default.html)
+2026-04-21 16:15:24 - news_manager - INFO - news_crawler.py:44 - 内容预览: 移动客户端
+东方财富
+天天基金网
+东方财富证券
+东财基金
+东方财富期货
+妙想
+Choice数据
+股吧
+登录
+证券交易
+基金交易
+无障碍浏览
+ 查行情 进股吧 搜资讯
+ 热门搜索:
+煤炭板块领涨电力板块...
+2026-04-21 16:15:24 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 新浪财经 (https://finance.sina.com.cn/)
+2026-04-21 16:15:24 - news_manager - INFO - news_crawler.py:44 - 内容预览: 新浪首页 >>  格力“炮轰”海信  金融街智绘春光嘉年华  北京国际车展 
+登录
+新浪财经
+手机版
+新浪财经APP
+新浪科技
+投教基地
+黑猫投诉
+免费试用
+买基金
+股票
+新股
+港股
+美股
+基金
+期货...
+2026-04-21 16:15:27 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 凤凰财经 (https://finance.ifeng.com/)
+2026-04-21 16:15:27 - news_manager - INFO - news_crawler.py:44 - 内容预览: 首页
+资讯
+视频
+直播
+凤凰卫视
+财经
+娱乐
+体育
+时尚
+汽车
+房产
+科技
+军事
+文化
+旅游
+佛教
+国学
+数码
+更多
+注册
+登录
+站内
+搜索
+财经
+股票
+港股
+绿色发展
+中国深度财经
+上市公司研究院
+...
+2026-04-21 16:15:29 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 和讯网 (https://www.hexun.com/)
+2026-04-21 16:15:29 - news_manager - INFO - news_crawler.py:44 - 内容预览: 公众号
+注册
+热门： 新材料加速布局 TOPCon扩产 近端次新独家梳理
+新闻
+时事
+视频
+评论
+股票
+7×24
+港股
+脱水
+基金
+财富
+理财
+路演
+IPO
+科技
+债券
+消费
+期货
+美股
+大宗
+期指
+...
+2026-04-21 16:15:31 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 中国外汇网 (https://www.chinamoney.com.cn/chinese/index.html)
+2026-04-21 16:15:31 - news_manager - INFO - news_crawler.py:44 - 内容预览:  
+  
+首页
+披露
+数据
+基准
+自律
+服务
+关于
+银行间市场概览
+外汇市场行情
+本币市场行情
+活跃债券价格 
+2026-04-21 16:14
+26附息国债01
+1Y
+
+1.1300
+
+0.60
+2...
+2026-04-21 16:15:31 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 微博热搜 (https://s.weibo.com/top/summary?cate=realtimehot)
+2026-04-21 16:15:31 - news_manager - INFO - news_crawler.py:44 - 内容预览: ...
+2026-04-21 16:15:35 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 百度热搜 (https://top.baidu.com/board?tab=realtime)
+2026-04-21 16:15:35 - news_manager - INFO - news_crawler.py:44 - 内容预览: 新闻
+hao123
+地图
+视频
+贴吧
+学术
+更多
+百度首页
+登录
+首页热搜小说电影电视剧
+首页热搜
+小说电影电视剧
+热搜榜
+类型
+全部类型
+热搜榜 / 全部类型
+7904253
+热搜指数
+在书香中赓续...
+2026-04-21 16:15:38 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 腾讯新闻 (https://news.qq.com/)
+2026-04-21 16:15:38 - news_manager - INFO - news_crawler.py:44 - 内容预览: 首页
+要闻
+浙江
+科技
+财经
+热问
+更多
+搜索
+游戏
+无障碍
+登录
+安装电脑版
+内容更精彩
+微视频丨山河迎忠魂
+领会总书记对服务业发展的战略擘画|中国经济的“活力橱窗”
+转型升级加速，激活发展动力新引...
+2026-04-21 16:15:42 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 网易新闻 (https://news.163.com/)
+2026-04-21 16:15:42 - news_manager - INFO - news_crawler.py:44 - 内容预览: 网易首页
+应用
+无障碍浏览
+快速导航
+登录
+注册免费邮箱
+移动端
+网易公开课
+网易严选
+支付
+邮箱
+新闻体育NBA娱乐音乐游戏财经股票汽车科技手机智能家电时尚直播文化旅游房产家居教育浙江健康艺术
+广告...
+2026-04-21 16:15:47 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 澎湃新闻 (https://www.thepaper.cn/)
+2026-04-21 16:15:47 - news_manager - INFO - news_crawler.py:44 - 内容预览: 要闻
+深度
+直播
+视频
+时事
+国际
+财经
+视听
+更多
+下载客户端
+
+登录
+
+无障碍
+反馈
+
+微视频丨山河迎忠魂
+
+学习手记｜领会总书记对服务业发展的战略擘画中国经济的“活力橱窗”丨喻见中国经济
+
+一季...
+2026-04-21 16:15:51 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 界面新闻 (https://www.jiemian.com/)
+2026-04-21 16:15:51 - news_manager - INFO - news_crawler.py:44 - 内容预览: 首页
+科技
+金融
+证券
+地产
+汽车
+健康
+地方
+硬科技
+文旅
+数据
+ESG
+双碳
+电厂
+商业
+财经
+新闻
+文化生活
+VIP
+快报
+界面号
+视频
+专题
+Global
+登录
+专题
+科技
+
+博洛尼广佛经销商...
+2026-04-21 16:15:59 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 钛媒体 (https://www.tmtpost.com/)
+2026-04-21 16:15:59 - news_manager - INFO - news_crawler.py:44 - 内容预览: 媒体
+企服
+创投
+咨询
+活动
+钛空时间
+集团时光
+公众号
+清朗网络行动
+写稿
+视频投稿
+App下载
+ENGLISH
+资讯
+科股宝
+PRO
+视频
+直播
+FM
+推荐
+最新
+专题
+AGI
+出海
+钛度号
+深度...
+2026-04-21 16:16:00 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 虎嗅 (https://www.huxiu.com/)
+2026-04-21 16:16:00 - news_manager - INFO - news_crawler.py:44 - 内容预览: 虎嗅APP
+公众号矩阵
+
+虎嗅APP
+
+那个NG
+
+商业弧光
+
+妙投APP
+
+虎嗅智库服务
+
+社群矩阵
+
+AI硬件社群
+
+AI原生社群
+
+智库AI创新落地交流群
+
+出海潜望镜俱乐部
+
+妙投行研投资交流...
+2026-04-21 16:16:12 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 联合早报 (https://www.zaobao.com/)
+2026-04-21 16:16:12 - news_manager - INFO - news_crawler.py:44 - 内容预览: 美伊冲突最新消息
+中国外交部：反对在霍尔木兹问题上恶意关联
+特朗普：从伊朗获取铀将是“漫长艰难”过程
+伊朗媒体：一艘伊朗货轮正在通过霍尔木兹海峡
+颜金勇：霍峡中断凸显枢纽价值 新加坡灵活调度优势显现
+...
+2026-04-21 16:16:15 - news_manager - INFO - news_crawler.py:43 - 爬取完成: BBC中文 (https://www.bbc.com/zhongwen/simp)
+2026-04-21 16:16:15 - news_manager - INFO - news_crawler.py:44 - 内容预览: BBC News, 中文
+跳过此内容
+繁
+目前页面,
+主页国际中国香港台湾英国财经视频
+ADVERTISEMENT
+BBC News, 中文 - 主页
+头条新闻
+“最后一块拼图”：史瓦帝尼为何仍是台湾...
+2026-04-21 16:16:26 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 纽约时报中文 (https://cn.nytimes.com/)
+2026-04-21 16:16:26 - news_manager - INFO - news_crawler.py:44 - 内容预览: ENGLISH (英文) 中文 ESPAÑOL (西班牙语)
+移动应用 • Apps
+2026年4月21日星期二    北京時間13:32 更新
+简体 | 繁體
+首頁
+ 國際
+ 中國
+ 商業與經濟
+ ...
+2026-04-21 16:16:27 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 金融时报中文 (https://www.ftchinese.com/)
+2026-04-21 16:16:27 - news_manager - INFO - news_crawler.py:44 - 内容预览: 世界读书日 会员限时大促 >>
+简体中文
+登录 注册
+首页
+特别报导
+高端订阅
+标准订阅
+热门文章
+会议活动
+市场活动
+FT商学院
+FT电子书
+职业机会
+FT商城
+日经中文网精选
+中国
+全球
+经济
+金...
+2026-04-21 16:16:31 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 德国之声中文 (https://www.dw.com/zh/)
+2026-04-21 16:16:31 - news_manager - INFO - news_crawler.py:44 - 内容预览: 跳转至内容
+跳转至主菜单
+跳转到更多DW网站
+焦点
+伊朗
+俄罗斯入侵乌克兰
+习近平
+最新视频
+电视直播节目
+繁
+首页
+跳转至下一栏 头条新闻
+头条新闻
+大赦国际年度人权报告：全球政治强人被点名
+人权3...
+2026-04-21 16:16:37 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 路透社中文 (https://www.reuters.com/)
+2026-04-21 16:16:37 - news_manager - INFO - news_crawler.py:44 - 内容预览: ...
+2026-04-21 16:16:37 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 日本共同社 (https://china.kyodonews.net/)
+2026-04-21 16:16:37 - news_manager - INFO - news_crawler.py:44 - 内容预览: 首页
+全球纵横
+日中关系
+日本政治
+金融财经
+科技环保
+社会生活
+多彩各地
+福岛核事故
+文体娱乐
+首相一日
+东京股市
+地方频道
+播客
+透视：高市执政根基不牢 一强独大暗藏脆弱
+【共同社4月21日电】对...
+2026-04-21 16:16:39 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 法广中文 (https://www.rfi.fr/cn/)
+2026-04-21 16:16:39 - news_manager - INFO - news_crawler.py:44 - 内容预览: 您的个人数据，您的选择及我们的责任
+我们和我们的合作伙伴使用Cookies或类似技术浏览和存储非敏感信息, 例如您的IP地址。
+对相关数据的处理使我们能够改善用户的体验, 衡量网站的受众率与社交网络功...
+2026-04-21 16:16:44 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 俄罗斯卫星通讯社 (https://sputniknews.cn/)
+2026-04-21 16:16:44 - news_manager - INFO - news_crawler.py:44 - 内容预览: 俄罗斯卫星通讯社
+简体
+繁體
+中国
+俄罗斯
+俄中关系
+国际
+评论
+多媒体
+播客
+美国和以色列对伊朗发动袭击
+俄罗斯在乌克兰的特别军事行动
+俄总参谋长宣布俄军已完全解放卢甘斯克人民共和国
+32
+俄联邦安...
+2026-04-21 16:16:45 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 百度搜索 (https://www.baidu.com/s?wd=@每日新闻助手 告诉我，最新的伊朗局势)
+2026-04-21 16:16:45 - news_manager - INFO - news_crawler.py:44 - 内容预览: 百度一下
+百度首页设置登录
+网页
+图片
+资讯
+视频
+笔记
+地图
+贴吧
+文库
+更多
+搜索工具
+
+换一换
+热搜榜民生榜财经榜
+
+在书香中赓续中华文脉
+1
+油价降了！加满一箱油将少花22元热
+2
+超...
+2026-04-21 16:16:55 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 韩联社中文 (https://cn.yna.co.kr/)
+2026-04-21 16:16:55 - news_manager - INFO - news_crawler.py:44 - 内容预览: Go to Contents
+Go to Navigation
+检索
+History
+中文简体
+Weibo
+Wechat
+Facebook
+Twitter
+RSS Feed
+韩联社
+Today's d...
+2026-04-21 16:16:55 - news_manager - INFO - news_crawler.py:57 - 并行爬取完成，获取 24 条新闻
+2026-04-21 16:16:55 - news_manager - INFO - app.py:264 - 新闻去重后: 24/24 条
+2026-04-21 16:16:55 - news_manager - INFO - app.py:176 - 按长度分批: 4 批, 新闻数: 24
+2026-04-21 16:16:55 - news_manager - INFO - app.py:178 - 合并为 4 个批次，每批最多30000 chars
+2026-04-21 16:16:55 - news_manager - INFO - news_analyzer.py:54 - 开始调用MiniMax AI分析新闻...
+2026-04-21 16:16:55 - news_manager - INFO - news_analyzer.py:54 - 开始调用MiniMax AI分析新闻...
+2026-04-21 16:16:55 - news_manager - INFO - news_analyzer.py:54 - 开始调用MiniMax AI分析新闻...
+2026-04-21 16:16:55 - news_manager - INFO - news_analyzer.py:54 - 开始调用MiniMax AI分析新闻...
+2026-04-21 16:16:59 - news_manager - ERROR - news_analyzer.py:76 - MiniMax AI分析失败: Error code: 529 - {'type': 'error', 'error': {'type': 'overloaded_error', 'message': '当前时段请求拥挤，极速版套餐可使用highspeed模型，享受更稳定的响应体验。https://platform.minimaxi.com/subscribe/token-plan (2064)', 'http_code': '529'}, 'request_id': '0636657a9038f88a09e184ab9f036c96'}
+2026-04-21 16:16:59 - news_manager - ERROR - news_analyzer.py:76 - MiniMax AI分析失败: Error code: 529 - {'type': 'error', 'error': {'type': 'overloaded_error', 'message': '当前时段请求拥挤，极速版套餐可使用highspeed模型，享受更稳定的响应体验。https://platform.minimaxi.com/subscribe/token-plan (2064)', 'http_code': '529'}, 'request_id': '0636657a14219db517b3da9c28f89fb4'}
+2026-04-21 16:16:59 - news_manager - ERROR - news_analyzer.py:76 - MiniMax AI分析失败: Error code: 529 - {'type': 'error', 'error': {'type': 'overloaded_error', 'message': '当前时段请求拥挤，极速版套餐可使用highspeed模型，享受更稳定的响应体验。https://platform.minimaxi.com/subscribe/token-plan (2064)', 'http_code': '529'}, 'request_id': '0636657bc9004d22db56982954813b7e'}
+2026-04-21 16:16:59 - news_manager - ERROR - news_analyzer.py:76 - MiniMax AI分析失败: Error code: 529 - {'type': 'error', 'error': {'type': 'overloaded_error', 'message': '当前时段请求拥挤，极速版套餐可使用highspeed模型，享受更稳定的响应体验。https://platform.minimaxi.com/subscribe/token-plan (2064)', 'http_code': '529'}, 'request_id': '0636657bd3262848ca4105e0733d4334'}
+2026-04-21 16:16:59 - news_manager - INFO - news_analyzer.py:54 - 开始调用MiniMax AI分析新闻...
+2026-04-21 16:17:04 - news_manager - ERROR - news_analyzer.py:76 - MiniMax AI分析失败: Error code: 529 - {'type': 'error', 'error': {'type': 'overloaded_error', 'message': '当前时段请求拥挤，极速版套餐可使用highspeed模型，享受更稳定的响应体验。https://platform.minimaxi.com/subscribe/token-plan (2064)', 'http_code': '529'}, 'request_id': '0636657fc56db183536d87c9465f6ea4'}
+2026-04-21 16:18:28 - news_manager - INFO - app.py:63 - 收到消息: @每日新闻助手 伊朗最新局势
+2026-04-21 16:18:28 - news_manager - INFO - app.py:251 - 使用缓存新闻 24 条
+2026-04-21 16:18:28 - news_manager - INFO - app.py:176 - 按长度分批: 4 批, 新闻数: 24
+2026-04-21 16:18:28 - news_manager - INFO - app.py:178 - 合并为 4 个批次，每批最多30000 chars
+2026-04-21 16:18:28 - news_manager - INFO - news_analyzer.py:54 - 开始调用MiniMax AI分析新闻...
+2026-04-21 16:18:28 - news_manager - INFO - news_analyzer.py:54 - 开始调用MiniMax AI分析新闻...
+2026-04-21 16:18:28 - news_manager - INFO - news_analyzer.py:54 - 开始调用MiniMax AI分析新闻...
+2026-04-21 16:18:28 - news_manager - INFO - news_analyzer.py:54 - 开始调用MiniMax AI分析新闻...
+2026-04-21 16:18:33 - news_manager - ERROR - news_analyzer.py:76 - MiniMax AI分析失败: Error code: 529 - {'type': 'error', 'error': {'type': 'overloaded_error', 'message': '当前时段请求拥挤，极速版套餐可使用highspeed模型，享受更稳定的响应体验。https://platform.minimaxi.com/subscribe/token-plan (2064)', 'http_code': '529'}, 'request_id': '063665d8f5c6446d159d6ad3520b3f67'}
+2026-04-21 16:18:33 - news_manager - ERROR - news_analyzer.py:76 - MiniMax AI分析失败: Error code: 529 - {'type': 'error', 'error': {'type': 'overloaded_error', 'message': '当前时段请求拥挤，极速版套餐可使用highspeed模型，享受更稳定的响应体验。https://platform.minimaxi.com/subscribe/token-plan (2064)', 'http_code': '529'}, 'request_id': '063665d906021b4e0ad2896bffd36f3c'}
+2026-04-21 16:18:33 - news_manager - ERROR - news_analyzer.py:76 - MiniMax AI分析失败: Error code: 529 - {'type': 'error', 'error': {'type': 'overloaded_error', 'message': '当前时段请求拥挤，极速版套餐可使用highspeed模型，享受更稳定的响应体验。https://platform.minimaxi.com/subscribe/token-plan (2064)', 'http_code': '529'}, 'request_id': '063665d9a205bdaa9ffe17a9727ea9ac'}
+2026-04-21 16:18:33 - news_manager - ERROR - news_analyzer.py:76 - MiniMax AI分析失败: Error code: 529 - {'type': 'error', 'error': {'type': 'overloaded_error', 'message': '当前时段请求拥挤，极速版套餐可使用highspeed模型，享受更稳定的响应体验。https://platform.minimaxi.com/subscribe/token-plan (2064)', 'http_code': '529'}, 'request_id': '063665d9508d58e09e932e3381e84284'}
+2026-04-21 16:18:33 - news_manager - INFO - news_analyzer.py:54 - 开始调用MiniMax AI分析新闻...
+2026-04-21 16:18:39 - news_manager - ERROR - news_analyzer.py:76 - MiniMax AI分析失败: Error code: 529 - {'type': 'error', 'error': {'type': 'overloaded_error', 'message': '当前时段请求拥挤，极速版套餐可使用highspeed模型，享受更稳定的响应体验。https://platform.minimaxi.com/subscribe/token-plan (2064)', 'http_code': '529'}, 'request_id': '063665de479312fad5cadbab9a6102e7'}
+2026-04-21 16:19:40 - news_manager - INFO - app.py:63 - 收到消息: @每日新闻助手 伊朗最新局势
+2026-04-21 16:19:40 - news_manager - INFO - app.py:251 - 使用缓存新闻 24 条
+2026-04-21 16:19:40 - news_manager - INFO - app.py:176 - 按长度分批: 4 批, 新闻数: 24
+2026-04-21 16:19:40 - news_manager - INFO - app.py:178 - 合并为 4 个批次，每批最多30000 chars
+2026-04-21 16:19:40 - news_manager - INFO - news_analyzer.py:54 - 开始调用MiniMax AI分析新闻...
+2026-04-21 16:19:40 - news_manager - INFO - news_analyzer.py:54 - 开始调用MiniMax AI分析新闻...
+2026-04-21 16:19:40 - news_manager - INFO - news_analyzer.py:54 - 开始调用MiniMax AI分析新闻...
+2026-04-21 16:19:40 - news_manager - INFO - news_analyzer.py:54 - 开始调用MiniMax AI分析新闻...
+2026-04-21 16:19:44 - news_manager - ERROR - news_analyzer.py:76 - MiniMax AI分析失败: Error code: 529 - {'type': 'error', 'error': {'type': 'overloaded_error', 'message': '当前时段请求拥挤，极速版套餐可使用highspeed模型，享受更稳定的响应体验。https://platform.minimaxi.com/subscribe/token-plan (2064)', 'http_code': '529'}, 'request_id': '063666200a1933c4bc5512d89bc231f2'}
+2026-04-21 16:19:45 - news_manager - ERROR - news_analyzer.py:76 - MiniMax AI分析失败: Error code: 529 - {'type': 'error', 'error': {'type': 'overloaded_error', 'message': '当前时段请求拥挤，极速版套餐可使用highspeed模型，享受更稳定的响应体验。https://platform.minimaxi.com/subscribe/token-plan (2064)', 'http_code': '529'}, 'request_id': '06366620b3ce33d2de7d47bc5fa08d93'}
+2026-04-21 16:19:45 - news_manager - ERROR - news_analyzer.py:76 - MiniMax AI分析失败: Error code: 529 - {'type': 'error', 'error': {'type': 'overloaded_error', 'message': '当前时段请求拥挤，极速版套餐可使用highspeed模型，享受更稳定的响应体验。https://platform.minimaxi.com/subscribe/token-plan (2064)', 'http_code': '529'}, 'request_id': '06366620663f91f2980aea9b1dd1ff9b'}
+2026-04-21 16:19:45 - news_manager - ERROR - news_analyzer.py:76 - MiniMax AI分析失败: Error code: 529 - {'type': 'error', 'error': {'type': 'overloaded_error', 'message': '当前时段请求拥挤，极速版套餐可使用highspeed模型，享受更稳定的响应体验。https://platform.minimaxi.com/subscribe/token-plan (2064)', 'http_code': '529'}, 'request_id': '06366620df9ce1e76e7328bfa86e1290'}
+2026-04-21 16:19:45 - news_manager - INFO - news_analyzer.py:54 - 开始调用MiniMax AI分析新闻...
+2026-04-21 16:19:49 - news_manager - ERROR - news_analyzer.py:76 - MiniMax AI分析失败: Error code: 529 - {'type': 'error', 'error': {'type': 'overloaded_error', 'message': '当前时段请求拥挤，极速版套餐可使用highspeed模型，享受更稳定的响应体验。https://platform.minimaxi.com/subscribe/token-plan (2064)', 'http_code': '529'}, 'request_id': '063666253292d76e6398c4ce5afbb1ae'}
+2026-04-21 16:20:02 - news_manager - INFO - app.py:329 - 收到信号 2，正在关闭...
+2026-04-21 16:20:02 - news_manager - INFO - bot.py:42 - 企业微信机器人已停止
+2026-04-21 16:20:57 - news_manager - INFO - app.py:345 - 启动新闻机器人
+2026-04-21 16:20:57 - news_manager - INFO - bot.py:34 - 企业微信机器人已启动
+2026-04-21 16:20:57 - news_manager - INFO - app.py:351 - 企业微信长连接已启动
+2026-04-21 16:20:57 - news_manager - INFO - app.py:360 - 定时任务已设置: 08:00
+2026-04-21 16:20:57 - news_manager - INFO - app.py:360 - 定时任务已设置: 12:00
+2026-04-21 16:20:57 - news_manager - INFO - app.py:360 - 定时任务已设置: 18:00
+2026-04-21 16:20:57 - news_manager - INFO - bot.py:65 - WebSocket已连接
+2026-04-21 16:20:57 - news_manager - INFO - bot.py:66 - 认证成功
+2026-04-21 16:22:52 - news_manager - INFO - app.py:63 - 收到消息: @每日新闻助手 最新新闻
+2026-04-21 16:22:52 - news_manager - INFO - news_crawler.py:55 - 开始并行爬取 25 个来源: ['东方财富', '新浪财经', '凤凰财经', '和讯网', '中国外汇网', '微博热搜', '百度热搜', '腾讯新闻', '网易新闻', '澎湃新闻', '界面新闻', '钛媒体', '虎嗅', '财经网', 'BBC中文', '联合早报', '纽约时报中文', '金融时报中文', '路透社中文', '德国之声中文', '法广中文', '日本共同社', '韩联社中文', '俄罗斯卫星通讯社', '百度搜索']
+2026-04-21 16:22:56 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 新浪财经 (https://finance.sina.com.cn/)
+2026-04-21 16:22:56 - news_manager - INFO - news_crawler.py:44 - 内容预览: 新浪首页 >>  格力“炮轰”海信  金融街智绘春光嘉年华  北京国际车展 
+登录
+新浪财经
+手机版
+新浪财经APP
+新浪科技
+投教基地
+黑猫投诉
+免费试用
+买基金
+股票
+新股
+港股
+美股
+基金
+期货...
+2026-04-21 16:22:57 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 东方财富 (https://www.eastmoney.com/default.html)
+2026-04-21 16:22:57 - news_manager - INFO - news_crawler.py:44 - 内容预览: 移动客户端
+东方财富
+天天基金网
+东方财富证券
+东财基金
+东方财富期货
+妙想
+Choice数据
+股吧
+登录
+证券交易
+基金交易
+无障碍浏览
+ 查行情 进股吧 搜资讯
+ 热门搜索:
+煤炭板块领涨电力板块...
+2026-04-21 16:22:58 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 凤凰财经 (https://finance.ifeng.com/)
+2026-04-21 16:22:58 - news_manager - INFO - news_crawler.py:44 - 内容预览: 首页
+资讯
+视频
+直播
+凤凰卫视
+财经
+娱乐
+体育
+时尚
+汽车
+房产
+科技
+军事
+文化
+旅游
+佛教
+国学
+数码
+更多
+注册
+登录
+站内
+搜索
+财经
+股票
+港股
+绿色发展
+中国深度财经
+上市公司研究院
+...
+2026-04-21 16:23:02 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 微博热搜 (https://s.weibo.com/top/summary?cate=realtimehot)
+2026-04-21 16:23:02 - news_manager - INFO - news_crawler.py:44 - 内容预览: ...
+2026-04-21 16:23:03 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 和讯网 (https://www.hexun.com/)
+2026-04-21 16:23:03 - news_manager - INFO - news_crawler.py:44 - 内容预览: 公众号
+注册
+热门： 新材料加速布局 TOPCon扩产 近端次新独家梳理
+新闻
+时事
+视频
+评论
+股票
+7×24
+港股
+脱水
+基金
+财富
+理财
+路演
+IPO
+科技
+债券
+消费
+期货
+美股
+大宗
+期指
+...
+2026-04-21 16:23:03 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 中国外汇网 (https://www.chinamoney.com.cn/chinese/index.html)
+2026-04-21 16:23:03 - news_manager - INFO - news_crawler.py:44 - 内容预览:  
+  
+首页
+披露
+数据
+基准
+自律
+服务
+关于
+银行间市场概览
+外汇市场行情
+本币市场行情
+活跃债券价格 
+2026-04-21 16:22
+26附息国债01
+1Y
+
+1.1300
+
+0.60
+2...
+2026-04-21 16:23:05 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 百度热搜 (https://top.baidu.com/board?tab=realtime)
+2026-04-21 16:23:05 - news_manager - INFO - news_crawler.py:44 - 内容预览: 新闻
+hao123
+地图
+视频
+贴吧
+学术
+更多
+百度首页
+登录
+首页热搜小说电影电视剧
+首页热搜
+小说电影电视剧
+热搜榜
+类型
+全部类型
+热搜榜 / 全部类型
+7903989
+热搜指数
+在书香中赓续...
+2026-04-21 16:23:11 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 腾讯新闻 (https://news.qq.com/)
+2026-04-21 16:23:11 - news_manager - INFO - news_crawler.py:44 - 内容预览: 首页
+要闻
+浙江
+科技
+财经
+热问
+更多
+搜索
+游戏
+无障碍
+登录
+内容更精彩
+安装电脑版
+微视频丨山河迎忠魂
+领会总书记对服务业发展的战略擘画|中国经济的“活力橱窗”
+转型升级加速，激活发展动力新引...
+2026-04-21 16:23:12 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 澎湃新闻 (https://www.thepaper.cn/)
+2026-04-21 16:23:12 - news_manager - INFO - news_crawler.py:44 - 内容预览: 要闻
+深度
+直播
+视频
+时事
+国际
+财经
+视听
+更多
+下载客户端
+
+登录
+
+无障碍
+反馈
+
+微视频丨山河迎忠魂
+
+学习手记｜领会总书记对服务业发展的战略擘画中国经济的“活力橱窗”丨喻见中国经济
+
+权威...
+2026-04-21 16:23:13 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 网易新闻 (https://news.163.com/)
+2026-04-21 16:23:13 - news_manager - INFO - news_crawler.py:44 - 内容预览: 网易首页
+应用
+无障碍浏览
+快速导航
+登录
+注册免费邮箱
+移动端
+网易公开课
+网易严选
+支付
+邮箱
+新闻体育NBA娱乐音乐游戏财经股票汽车科技手机智能家电时尚直播文化旅游房产家居教育浙江健康艺术
+广告...
+2026-04-21 16:23:17 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 界面新闻 (https://www.jiemian.com/)
+2026-04-21 16:23:17 - news_manager - INFO - news_crawler.py:44 - 内容预览: 首页
+科技
+金融
+证券
+地产
+汽车
+健康
+地方
+硬科技
+文旅
+数据
+ESG
+双碳
+电厂
+商业
+财经
+新闻
+文化生活
+VIP
+快报
+界面号
+视频
+专题
+Global
+登录
+专题
+科技
+
+博洛尼广佛经销商...
+2026-04-21 16:23:19 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 钛媒体 (https://www.tmtpost.com/)
+2026-04-21 16:23:19 - news_manager - INFO - news_crawler.py:44 - 内容预览: 媒体
+企服
+创投
+咨询
+活动
+钛空时间
+集团时光
+公众号
+清朗网络行动
+写稿
+视频投稿
+App下载
+ENGLISH
+资讯
+科股宝
+PRO
+视频
+直播
+FM
+推荐
+最新
+专题
+AGI
+出海
+钛度号
+深度...
+2026-04-21 16:23:29 - news_manager - INFO - news_crawler.py:43 - 爬取完成: BBC中文 (https://www.bbc.com/zhongwen/simp)
+2026-04-21 16:23:29 - news_manager - INFO - news_crawler.py:44 - 内容预览: BBC News, 中文
+跳过此内容
+繁
+目前页面,
+主页国际中国香港台湾英国财经视频
+BBC News, 中文 - 主页
+头条新闻
+“最后一块拼图”：史瓦帝尼为何仍是台湾在非洲唯一的邦交国？
+
+台湾...
+2026-04-21 16:23:36 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 虎嗅 (https://www.huxiu.com/)
+2026-04-21 16:23:36 - news_manager - INFO - news_crawler.py:44 - 内容预览: 虎嗅APP
+公众号矩阵
+
+虎嗅APP
+
+那个NG
+
+商业弧光
+
+妙投APP
+
+虎嗅智库服务
+
+社群矩阵
+
+AI硬件社群
+
+AI原生社群
+
+智库AI创新落地交流群
+
+出海潜望镜俱乐部
+
+妙投行研投资交流...
+2026-04-21 16:23:39 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 联合早报 (https://www.zaobao.com/)
+2026-04-21 16:23:39 - news_manager - INFO - news_crawler.py:44 - 内容预览: 美伊冲突最新消息
+中国外交部：反对在霍尔木兹问题上恶意关联
+特朗普：从伊朗获取铀将是“漫长艰难”过程
+伊朗媒体：一艘伊朗货轮正在通过霍尔木兹海峡
+颜金勇：霍峡中断凸显枢纽价值 新加坡灵活调度优势显现
+...
+2026-04-21 16:23:57 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 金融时报中文 (https://www.ftchinese.com/)
+2026-04-21 16:23:57 - news_manager - INFO - news_crawler.py:44 - 内容预览: 世界读书日 会员限时大促 >>
+简体中文
+登录 注册
+首页
+特别报导
+高端订阅
+标准订阅
+热门文章
+会议活动
+市场活动
+FT商学院
+FT电子书
+职业机会
+FT商城
+日经中文网精选
+中国
+全球
+经济
+金...
+2026-04-21 16:24:00 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 路透社中文 (https://www.reuters.com/)
+2026-04-21 16:24:00 - news_manager - INFO - news_crawler.py:44 - 内容预览: ...
+2026-04-21 16:24:04 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 纽约时报中文 (https://cn.nytimes.com/)
+2026-04-21 16:24:04 - news_manager - INFO - news_crawler.py:44 - 内容预览: ENGLISH (英文) 中文 ESPAÑOL (西班牙语)
+移动应用 • Apps
+2026年4月21日星期二    北京時間13:32 更新
+简体 | 繁體
+首頁
+ 國際
+ 中國
+ 商業與經濟
+ ...
+2026-04-21 16:24:06 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 德国之声中文 (https://www.dw.com/zh/)
+2026-04-21 16:24:06 - news_manager - INFO - news_crawler.py:44 - 内容预览: 跳转至内容
+跳转至主菜单
+跳转到更多DW网站
+焦点
+伊朗
+俄罗斯入侵乌克兰
+习近平
+最新视频
+电视直播节目
+繁
+首页
+跳转至下一栏 头条新闻
+头条新闻
+大赦国际年度人权报告：全球政治强人被点名
+人权3...
+2026-04-21 16:24:09 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 法广中文 (https://www.rfi.fr/cn/)
+2026-04-21 16:24:09 - news_manager - INFO - news_crawler.py:44 - 内容预览: 您的个人数据，您的选择及我们的责任
+我们和我们的合作伙伴使用Cookies或类似技术浏览和存储非敏感信息, 例如您的IP地址。
+对相关数据的处理使我们能够改善用户的体验, 衡量网站的受众率与社交网络功...
+2026-04-21 16:24:15 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 俄罗斯卫星通讯社 (https://sputniknews.cn/)
+2026-04-21 16:24:15 - news_manager - INFO - news_crawler.py:44 - 内容预览: 俄罗斯卫星通讯社
+简体
+繁體
+中国
+俄罗斯
+俄中关系
+国际
+评论
+多媒体
+播客
+美国和以色列对伊朗发动袭击
+俄罗斯在乌克兰的特别军事行动
+俄总参谋长宣布俄军已完全解放卢甘斯克人民共和国
+32
+俄联邦安...
+2026-04-21 16:24:20 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 百度搜索 (https://www.baidu.com/s?wd=@每日新闻助手 最新新闻)
+2026-04-21 16:24:20 - news_manager - INFO - news_crawler.py:44 - 内容预览: 百度一下
+百度首页设置登录
+网页
+图片
+资讯
+视频
+笔记
+地图
+贴吧
+文库
+更多
+搜索工具
+@每日新闻助手 最新新闻
+相关搜索
+每日新闻快讯
+每日新闻网
+每日新闻资讯播报
+今日新闻最新版
+每日新闻语音...
+2026-04-21 16:24:29 - news_manager - INFO - news_crawler.py:43 - 爬取完成: 韩联社中文 (https://cn.yna.co.kr/)
+2026-04-21 16:24:29 - news_manager - INFO - news_crawler.py:44 - 内容预览: Go to Contents
+Go to Navigation
+检索
+History
+中文简体
+Weibo
+Wechat
+Facebook
+Twitter
+RSS Feed
+韩联社
+Today's d...
+2026-04-21 16:24:37 - news_manager - INFO - news_crawler.py:57 - 并行爬取完成，获取 23 条新闻
+2026-04-21 16:24:37 - news_manager - INFO - app.py:264 - 新闻去重后: 23/23 条
+2026-04-21 16:24:37 - news_manager - INFO - app.py:176 - 按长度分批: 4 批, 新闻数: 23
+2026-04-21 16:24:37 - news_manager - INFO - app.py:178 - 合并为 4 个批次，每批最多30000 chars
+2026-04-21 16:24:37 - news_manager - INFO - news_analyzer.py:54 - 开始调用MiniMax AI分析新闻...
+2026-04-21 16:24:37 - news_manager - INFO - news_analyzer.py:54 - 开始调用MiniMax AI分析新闻...
+2026-04-21 16:24:37 - news_manager - INFO - news_analyzer.py:54 - 开始调用MiniMax AI分析新闻...
+2026-04-21 16:24:37 - news_manager - INFO - news_analyzer.py:54 - 开始调用MiniMax AI分析新闻...
+2026-04-21 16:24:42 - news_manager - ERROR - news_analyzer.py:76 - MiniMax AI分析失败: Error code: 529 - {'type': 'error', 'error': {'type': 'overloaded_error', 'message': '当前时段请求拥挤，极速版套餐可使用highspeed模型，享受更稳定的响应体验。https://platform.minimaxi.com/subscribe/token-plan (2064)', 'http_code': '529'}, 'request_id': '0636674a786f458115a79e5c561daefa'}
+2026-04-21 16:24:44 - news_manager - ERROR - news_analyzer.py:76 - MiniMax AI分析失败: Error code: 529 - {'type': 'error', 'error': {'type': 'overloaded_error', 'message': '当前时段请求拥挤，极速版套餐可使用highspeed模型，享受更稳定的响应体验。https://platform.minimaxi.com/subscribe/token-plan (2064)', 'http_code': '529'}, 'request_id': '0636674c8a64c154b25b293b1b7de74b'}
+2026-04-21 16:25:03 - news_manager - INFO - news_analyzer.py:72 - MiniMax AI新闻分析完成
+2026-04-21 16:25:11 - news_manager - INFO - news_analyzer.py:72 - MiniMax AI新闻分析完成
+2026-04-21 16:25:11 - news_manager - INFO - news_analyzer.py:54 - 开始调用MiniMax AI分析新闻...
+2026-04-21 16:25:44 - news_manager - INFO - news_analyzer.py:72 - MiniMax AI新闻分析完成
+2026-04-21 16:25:52 - news_manager - INFO - app.py:329 - 收到信号 2，正在关闭...
+2026-04-21 16:25:52 - news_manager - INFO - bot.py:42 - 企业微信机器人已停止

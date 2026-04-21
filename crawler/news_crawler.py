@@ -35,7 +35,7 @@ async def fetch_all(sources: List[tuple], user_prompt: str = "", max_concurrency
             from playwright.async_api import async_playwright
 
             async with async_playwright() as p:
-                browser = await p.chromium.launch(channel="chrome", headless=True)
+                browser = await p.chromium.launch(channel="chrome", headless=False)
                 page = await browser.new_page()
                 url = url.replace("queryContent", user_prompt) if "queryContent" in url else url
                 await page.goto(url)
