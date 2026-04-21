@@ -395,3 +395,8 @@ Choice数据
 2026-04-21 11:10:52 - news_manager - ERROR - bot.py:75 - 错误: [Errno 11001] getaddrinfo failed
 2026-04-21 11:11:22 - news_manager - ERROR - bot.py:75 - 错误: [Errno 11001] getaddrinfo failed
 2026-04-21 11:11:22 - news_manager - ERROR - bot.py:75 - 错误: Max reconnect attempts exceeded
+2026-04-21 11:21:22 - news_manager - INFO - app.py:54 - 启动新闻机器人 (东方财富)
+2026-04-21 11:21:22 - news_manager - INFO - bot.py:41 - 企业微信机器人已启动
+2026-04-21 11:21:22 - news_manager - INFO - app.py:60 - 企业微信长连接已启动
+2026-04-21 11:21:22 - news_manager - INFO - bot.py:72 - WebSocket已连接
+2026-04-21 11:21:22 - news_manager - INFO - bot.py:73 - 认证成功

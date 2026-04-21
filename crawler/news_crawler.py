@@ -1,4 +1,4 @@
-"""新闻爬虫模块 - 东方财富"""
+"""新闻爬虫模块"""
 import asyncio
 from dataclasses import dataclass
 from typing import List
@@ -26,49 +26,31 @@ class NewsSummarizer:
         return "\n".join([f"【{i}】{n.title}\n{n.content[:200]}" for i, n in enumerate(news_list, 1)])
 
 
-async def fetch(url: str, timeout: int = 60) -> str:
-    """使用 Playwright 获取页面"""
-    from playwright.async_api import async_playwright
-    
-    async with async_playwright() as p:
-        browser = await p.chromium.launch(channel="chrome", headless=False)
-        page = await browser.new_page()
-        await page.goto(url)
-        await page.wait_for_timeout(5000)  # 等待页面加载完成
-        return await page.inner_text("body")  # 获取页面文本内容
-
-
-async def fetch_all(urls: List[tuple]) -> List[NewsItem]:
-    """并行爬取多个URL"""
+async def fetch_all(sources: List[tuple]) -> List[NewsItem]:
+    """并行爬取多个来源"""
     async def fetch_one(name: str, url: str) -> NewsItem:
         from playwright.async_api import async_playwright
         
         async with async_playwright() as p:
-            browser = await p.chromium.launch(channel="chrome", headless=False)
+            browser = await p.chromium.launch(channel="chrome", headless=True)
             page = await browser.new_page()
-            await page.goto(url)
-            await page.wait_for_timeout(5000)
+            await page.goto(url, wait_until="domcontentloaded", timeout=30000)
+            await page.wait_for_timeout(3000)
             html = await page.inner_text("body")
-            return NewsItem(
-                title=name,
-                content=html,
-                source=name,
-                url=url
-            )
+            return NewsItem(title=name, content=html[:3000], source=name, url=url)
     
-    tasks = [fetch_one(name, url) for name, url in urls]
-    return await asyncio.gather(*tasks)
+    tasks = [fetch_one(name, url) for name, url in sources if url]
+    results = await asyncio.gather(*tasks, return_exceptions=True)
+    return [r for r in results if isinstance(r, NewsItem)]
 
 
-def crawl() -> List[NewsItem]:
+def crawl(sources: List[tuple] = None) -> List[NewsItem]:
     """爬取新闻（并行）"""
-    urls = [
-        ("东方财富", "https://www.eastmoney.com/default.html"),
-        ("微博热搜", "https://s.weibo.com/top/summary?cate=realtimehot"),
-        ("百度热搜", "https://www.baidu.com/"),
-    ]
+    if sources is None:
+        from config import config
+        sources = [(s.name, s.url) for s in config.news_sources if s.enabled]
     
-    logger.info(f"开始并行爬取 {len(urls)} 个来源...")
-    res = asyncio.run(fetch_all(urls))
+    logger.info(f"开始并行爬取 {len(sources)} 个来源: {[s[0] for s in sources]}")
+    res = asyncio.run(fetch_all(sources))
     logger.info(f"并行爬取完成，获取 {len(res)} 条新闻")
     return list(res)
