@@ -39,15 +39,40 @@ async def fetch(url: str, timeout: int = 60) -> str:
 
 
 def crawl() -> List[NewsItem]:
-    """爬取东方财富"""
+    """爬取新闻"""
+    res = []
+
     logger.info("开始爬取东方财富...")
     html = asyncio.run(fetch("https://www.eastmoney.com/default.html"))
-    
     logger.info("获取成功")
     logger.info("解析内容" + html[:100] + "...")
-    return [NewsItem(
+    res.append(NewsItem(
         title="东方财富首页内容",
         content=html,
         source="东方财富",
         url="https://www.eastmoney.com/default.html"
-    )]
+    ))
+
+    logger.info("开始爬微博热搜...")
+    html = asyncio.run(fetch("https://s.weibo.com/top/summary?cate=realtimehot"))
+    logger.info("获取成功")
+    logger.info("解析内容" + html[:100] + "...")
+    res.append(NewsItem(
+        title="微博热搜",
+        content=html,
+        source="微博热搜",
+        url="https://s.weibo.com/top/summary?cate=realtimehot"
+    ))
+
+    logger.info("开始爬百度热搜...")
+    html = asyncio.run(fetch("https://www.baidu.com/"))
+    logger.info("获取成功")
+    logger.info("解析内容" + html[:100] + "...")
+    res.append(NewsItem(
+        title="百度热搜",
+        content=html,
+        source="百度热搜",
+        url="https://www.baidu.com/"
+    ))
+
+    return res

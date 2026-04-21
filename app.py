@@ -26,7 +26,7 @@ def handle_message(msg: dict):
     content = msg.get("content", "").strip().lower()
     chatid = msg.get("chatid", "")
     logger.info(f"触发新闻获取: {content}")
-    wecom_bot.send_markdown("收到！正在获取财富新闻...", chatid)
+    wecom_bot.send_markdown("收到！正在获取新闻...", chatid)
     threading.Thread(target=_send_news, kwargs={"chatid": chatid}, daemon=True).start()
 
 
@@ -34,37 +34,9 @@ def _send_news(chatid: str = None):
     news = crawl()
     if news:
         # 使用AI分析新闻
-        report = analyzer.analyze_news(news[0].content)
+        report = analyzer.analyze_news(str(news))
         wecom_bot.send_markdown(report, chatid)
 
-
-
-@app.route("/")
-def index():
-    return jsonify({
-        "status": "running",
-        "source": "东方财富",
-        "wecom": "connected" if wecom_bot and wecom_bot.is_connected else "disconnected"
-    })
-
-
-@app.route("/health")
-def health():
-    return jsonify({"status": "healthy"})
-
-
-@app.route("/api/news/daily")
-def get_news():
-    try:
-        news = crawl()
-        return jsonify({
-            "success": True,
-            "count": len(news),
-            "data": [{"title": n.title, "content": n.content, "source": n.source, "url": n.url} for n in news]
-        })
-    except Exception as e:
-        logger.error(f"获取新闻失败: {e}")
-        return jsonify({"success": False, "error": str(e)}), 500
 
 
 if __name__ == "__main__":
