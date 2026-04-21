@@ -286,3 +286,166 @@
 2026-04-21 09:13:52 - news_manager - ERROR - bot.py:104 - 获取token失败: {'errcode': 40013, 'errmsg': 'invalid corpid, hint: [1776734032025430574517452], from ip: 36.21.84.202, more info at https://open.work.weixin.qq.com/devtool/query?e=40013'}
 2026-04-21 09:13:52 - news_manager - ERROR - bot.py:56 - 连接异常: 获取访问令牌失败
 2026-04-21 09:13:52 - news_manager - INFO - bot.py:59 - 5秒后尝试重连...
+2026-04-21 09:15:47 - news_manager - INFO - app.py:312 - ==================================================
+2026-04-21 09:15:47 - news_manager - INFO - app.py:313 - 启动新闻助手机器人...
+2026-04-21 09:15:47 - news_manager - INFO - app.py:314 - ==================================================
+2026-04-21 09:15:47 - news_manager - INFO - app.py:315 - 企业微信Bot(长连接): 已配置
+2026-04-21 09:15:47 - news_manager - INFO - app.py:316 - AI分析: 已配置
+2026-04-21 09:15:47 - news_manager - INFO - app.py:317 - 爬虫新闻源: 2 个
+2026-04-21 09:15:47 - news_manager - INFO - app.py:318 - ==================================================
+2026-04-21 09:15:47 - news_manager - INFO - bot.py:41 - 企业微信机器人已启动
+2026-04-21 09:15:47 - news_manager - INFO - app.py:324 - 企业微信长连接机器人已启动
+2026-04-21 09:15:47 - news_manager - ERROR - bot.py:104 - 获取token失败: {'errcode': 40013, 'errmsg': 'invalid corpid, hint: [1776734147201854131692730], from ip: 36.21.84.202, more info at https://open.work.weixin.qq.com/devtool/query?e=40013'}
+2026-04-21 09:15:47 - news_manager - ERROR - bot.py:56 - 连接异常: 获取访问令牌失败
+2026-04-21 09:15:47 - news_manager - INFO - bot.py:59 - 5秒后尝试重连...
+2026-04-21 09:15:53 - news_manager - ERROR - bot.py:104 - 获取token失败: {'errcode': 40013, 'errmsg': 'invalid corpid, hint: [1776734152609113767547462], from ip: 36.21.84.202, more info at https://open.work.weixin.qq.com/devtool/query?e=40013'}
+2026-04-21 09:15:53 - news_manager - ERROR - bot.py:56 - 连接异常: 获取访问令牌失败
+2026-04-21 09:15:53 - news_manager - INFO - bot.py:59 - 5秒后尝试重连...
+2026-04-21 09:15:58 - news_manager - ERROR - bot.py:104 - 获取token失败: {'errcode': 40013, 'errmsg': 'invalid corpid, hint: [1776734158335141680777611], from ip: 36.21.84.202, more info at https://open.work.weixin.qq.com/devtool/query?e=40013'}
+2026-04-21 09:15:58 - news_manager - ERROR - bot.py:56 - 连接异常: 获取访问令牌失败
+2026-04-21 09:15:58 - news_manager - INFO - bot.py:59 - 5秒后尝试重连...
+2026-04-21 09:16:04 - news_manager - ERROR - bot.py:104 - 获取token失败: {'errcode': 40013, 'errmsg': 'invalid corpid, hint: [1776734164448150449890764], from ip: 36.21.84.202, more info at https://open.work.weixin.qq.com/devtool/query?e=40013'}
+2026-04-21 09:16:04 - news_manager - ERROR - bot.py:56 - 连接异常: 获取访问令牌失败
+2026-04-21 09:16:04 - news_manager - INFO - bot.py:59 - 5秒后尝试重连...
+2026-04-21 09:16:10 - news_manager - ERROR - bot.py:104 - 获取token失败: {'errcode': 40013, 'errmsg': 'invalid corpid, hint: [1776734169560333552140375], from ip: 36.21.84.202, more info at https://open.work.weixin.qq.com/devtool/query?e=40013'}
+2026-04-21 09:16:10 - news_manager - ERROR - bot.py:56 - 连接异常: 获取访问令牌失败
+2026-04-21 09:16:10 - news_manager - INFO - bot.py:59 - 5秒后尝试重连...
+2026-04-21 09:16:15 - news_manager - ERROR - bot.py:104 - 获取token失败: {'errcode': 40013, 'errmsg': 'invalid corpid, hint: [1776734175442853066822177], from ip: 36.21.84.202, more info at https://open.work.weixin.qq.com/devtool/query?e=40013'}
+2026-04-21 09:16:15 - news_manager - ERROR - bot.py:56 - 连接异常: 获取访问令牌失败
+2026-04-21 09:16:15 - news_manager - INFO - bot.py:59 - 5秒后尝试重连...
+2026-04-21 09:16:21 - news_manager - ERROR - bot.py:104 - 获取token失败: {'errcode': 40013, 'errmsg': 'invalid corpid, hint: [1776734181499300308120934], from ip: 36.21.84.202, more info at https://open.work.weixin.qq.com/devtool/query?e=40013'}
+2026-04-21 09:16:21 - news_manager - ERROR - bot.py:56 - 连接异常: 获取访问令牌失败
+2026-04-21 09:16:21 - news_manager - INFO - bot.py:59 - 5秒后尝试重连...
+2026-04-21 09:16:27 - news_manager - ERROR - bot.py:104 - 获取token失败: {'errcode': 40013, 'errmsg': 'invalid corpid, hint: [1776734186192270083358522], from ip: 36.21.84.202, more info at https://open.work.weixin.qq.com/devtool/query?e=40013'}
+2026-04-21 09:16:27 - news_manager - ERROR - bot.py:56 - 连接异常: 获取访问令牌失败
+2026-04-21 09:16:27 - news_manager - INFO - bot.py:59 - 5秒后尝试重连...
+2026-04-21 09:16:32 - news_manager - ERROR - bot.py:104 - 获取token失败: {'errcode': 40013, 'errmsg': 'invalid corpid, hint: [1776734192598873075419623], from ip: 36.21.84.202, more info at https://open.work.weixin.qq.com/devtool/query?e=40013'}
+2026-04-21 09:16:32 - news_manager - ERROR - bot.py:56 - 连接异常: 获取访问令牌失败
+2026-04-21 09:16:32 - news_manager - INFO - bot.py:59 - 5秒后尝试重连...
+2026-04-21 09:16:38 - news_manager - ERROR - bot.py:104 - 获取token失败: {'errcode': 40013, 'errmsg': 'invalid corpid, hint: [1776734198611670257629984], from ip: 36.21.84.202, more info at https://open.work.weixin.qq.com/devtool/query?e=40013'}
+2026-04-21 09:16:38 - news_manager - ERROR - bot.py:56 - 连接异常: 获取访问令牌失败
+2026-04-21 09:16:38 - news_manager - INFO - bot.py:59 - 5秒后尝试重连...
+2026-04-21 09:16:44 - news_manager - ERROR - bot.py:104 - 获取token失败: {'errcode': 40013, 'errmsg': 'invalid corpid, hint: [1776734203617344244001920], from ip: 36.21.84.202, more info at https://open.work.weixin.qq.com/devtool/query?e=40013'}
+2026-04-21 09:16:44 - news_manager - ERROR - bot.py:56 - 连接异常: 获取访问令牌失败
+2026-04-21 09:16:44 - news_manager - INFO - bot.py:59 - 5秒后尝试重连...
+2026-04-21 09:16:49 - news_manager - ERROR - bot.py:104 - 获取token失败: {'errcode': 40013, 'errmsg': 'invalid corpid, hint: [1776734209603990078112570], from ip: 36.21.84.202, more info at https://open.work.weixin.qq.com/devtool/query?e=40013'}
+2026-04-21 09:16:49 - news_manager - ERROR - bot.py:56 - 连接异常: 获取访问令牌失败
+2026-04-21 09:16:49 - news_manager - INFO - bot.py:59 - 5秒后尝试重连...
+2026-04-21 09:16:55 - news_manager - ERROR - bot.py:104 - 获取token失败: {'errcode': 40013, 'errmsg': 'invalid corpid, hint: [1776734215016362737780404], from ip: 36.21.84.202, more info at https://open.work.weixin.qq.com/devtool/query?e=40013'}
+2026-04-21 09:16:55 - news_manager - ERROR - bot.py:56 - 连接异常: 获取访问令牌失败
+2026-04-21 09:16:55 - news_manager - INFO - bot.py:59 - 5秒后尝试重连...
+2026-04-21 09:17:01 - news_manager - ERROR - bot.py:104 - 获取token失败: {'errcode': 40013, 'errmsg': 'invalid corpid, hint: [1776734220494180489328034], from ip: 36.21.84.202, more info at https://open.work.weixin.qq.com/devtool/query?e=40013'}
+2026-04-21 09:17:01 - news_manager - ERROR - bot.py:56 - 连接异常: 获取访问令牌失败
+2026-04-21 09:17:01 - news_manager - INFO - bot.py:59 - 5秒后尝试重连...
+2026-04-21 09:17:06 - news_manager - ERROR - bot.py:104 - 获取token失败: {'errcode': 40013, 'errmsg': 'invalid corpid, hint: [1776734226442853257203626], from ip: 36.21.84.202, more info at https://open.work.weixin.qq.com/devtool/query?e=40013'}
+2026-04-21 09:17:06 - news_manager - ERROR - bot.py:56 - 连接异常: 获取访问令牌失败
+2026-04-21 09:17:06 - news_manager - INFO - bot.py:59 - 5秒后尝试重连...
+2026-04-21 09:17:12 - news_manager - ERROR - bot.py:104 - 获取token失败: {'errcode': 40013, 'errmsg': 'invalid corpid, hint: [1776734232550092600131256], from ip: 36.21.84.202, more info at https://open.work.weixin.qq.com/devtool/query?e=40013'}
+2026-04-21 09:17:12 - news_manager - ERROR - bot.py:56 - 连接异常: 获取访问令牌失败
+2026-04-21 09:17:12 - news_manager - INFO - bot.py:59 - 5秒后尝试重连...
+2026-04-21 09:17:18 - news_manager - ERROR - bot.py:104 - 获取token失败: {'errcode': 40013, 'errmsg': 'invalid corpid, hint: [1776734237486501103059645], from ip: 36.21.84.202, more info at https://open.work.weixin.qq.com/devtool/query?e=40013'}
+2026-04-21 09:17:18 - news_manager - ERROR - bot.py:56 - 连接异常: 获取访问令牌失败
+2026-04-21 09:17:18 - news_manager - INFO - bot.py:59 - 5秒后尝试重连...
+2026-04-21 09:17:23 - news_manager - ERROR - bot.py:104 - 获取token失败: {'errcode': 40013, 'errmsg': 'invalid corpid, hint: [1776734243499302636275091], from ip: 36.21.84.202, more info at https://open.work.weixin.qq.com/devtool/query?e=40013'}
+2026-04-21 09:17:23 - news_manager - ERROR - bot.py:56 - 连接异常: 获取访问令牌失败
+2026-04-21 09:17:23 - news_manager - INFO - bot.py:59 - 5秒后尝试重连...
+2026-04-21 09:17:29 - news_manager - ERROR - bot.py:104 - 获取token失败: {'errcode': 40013, 'errmsg': 'invalid corpid, hint: [1776734249406660466582788], from ip: 36.21.84.202, more info at https://open.work.weixin.qq.com/devtool/query?e=40013'}
+2026-04-21 09:17:29 - news_manager - ERROR - bot.py:56 - 连接异常: 获取访问令牌失败
+2026-04-21 09:17:29 - news_manager - INFO - bot.py:59 - 5秒后尝试重连...
+2026-04-21 09:17:35 - news_manager - ERROR - bot.py:104 - 获取token失败: {'errcode': 40013, 'errmsg': 'invalid corpid, hint: [1776734254448153078415099], from ip: 36.21.84.202, more info at https://open.work.weixin.qq.com/devtool/query?e=40013'}
+2026-04-21 09:17:35 - news_manager - ERROR - bot.py:56 - 连接异常: 获取访问令牌失败
+2026-04-21 09:17:35 - news_manager - INFO - bot.py:59 - 5秒后尝试重连...
+2026-04-21 09:17:40 - news_manager - ERROR - bot.py:104 - 获取token失败: {'errcode': 40013, 'errmsg': 'invalid corpid, hint: [1776734260406661219511334], from ip: 36.21.84.202, more info at https://open.work.weixin.qq.com/devtool/query?e=40013'}
+2026-04-21 09:17:40 - news_manager - ERROR - bot.py:56 - 连接异常: 获取访问令牌失败
+2026-04-21 09:17:40 - news_manager - INFO - bot.py:59 - 5秒后尝试重连...
+2026-04-21 09:17:46 - news_manager - ERROR - bot.py:104 - 获取token失败: {'errcode': 40013, 'errmsg': 'invalid corpid, hint: [1776734266442850965645320], from ip: 36.21.84.202, more info at https://open.work.weixin.qq.com/devtool/query?e=40013'}
+2026-04-21 09:17:46 - news_manager - ERROR - bot.py:56 - 连接异常: 获取访问令牌失败
+2026-04-21 09:17:46 - news_manager - INFO - bot.py:59 - 5秒后尝试重连...
+2026-04-21 09:17:52 - news_manager - ERROR - bot.py:104 - 获取token失败: {'errcode': 40013, 'errmsg': 'invalid corpid, hint: [1776734271184593683713016], from ip: 36.21.84.202, more info at https://open.work.weixin.qq.com/devtool/query?e=40013'}
+2026-04-21 09:17:52 - news_manager - ERROR - bot.py:56 - 连接异常: 获取访问令牌失败
+2026-04-21 09:17:52 - news_manager - INFO - bot.py:59 - 5秒后尝试重连...
+2026-04-21 09:17:57 - news_manager - ERROR - bot.py:104 - 获取token失败: {'errcode': 40013, 'errmsg': 'invalid corpid, hint: [1776734277356212654300538], from ip: 36.21.84.202, more info at https://open.work.weixin.qq.com/devtool/query?e=40013'}
+2026-04-21 09:17:57 - news_manager - ERROR - bot.py:56 - 连接异常: 获取访问令牌失败
+2026-04-21 09:17:57 - news_manager - INFO - bot.py:59 - 5秒后尝试重连...
+2026-04-21 09:18:03 - news_manager - ERROR - bot.py:104 - 获取token失败: {'errcode': 40013, 'errmsg': 'invalid corpid, hint: [1776734282557771112741777], from ip: 36.21.84.202, more info at https://open.work.weixin.qq.com/devtool/query?e=40013'}
+2026-04-21 09:18:03 - news_manager - ERROR - bot.py:56 - 连接异常: 获取访问令牌失败
+2026-04-21 09:18:03 - news_manager - INFO - bot.py:59 - 5秒后尝试重连...
+2026-04-21 09:18:08 - news_manager - ERROR - bot.py:104 - 获取token失败: {'errcode': 40013, 'errmsg': 'invalid corpid, hint: [1776734288016363880812095], from ip: 36.21.84.202, more info at https://open.work.weixin.qq.com/devtool/query?e=40013'}
+2026-04-21 09:18:08 - news_manager - ERROR - bot.py:56 - 连接异常: 获取访问令牌失败
+2026-04-21 09:18:08 - news_manager - INFO - bot.py:59 - 5秒后尝试重连...
+2026-04-21 09:18:15 - news_manager - ERROR - bot.py:104 - 获取token失败: {'errcode': 40013, 'errmsg': 'invalid corpid, hint: [1776734294489062491017156], from ip: 36.21.84.202, more info at https://open.work.weixin.qq.com/devtool/query?e=40013'}
+2026-04-21 09:18:15 - news_manager - ERROR - bot.py:56 - 连接异常: 获取访问令牌失败
+2026-04-21 09:18:15 - news_manager - INFO - bot.py:59 - 5秒后尝试重连...
+2026-04-21 09:18:21 - news_manager - ERROR - bot.py:104 - 获取token失败: {'errcode': 40013, 'errmsg': 'invalid corpid, hint: [1776734300427492943918986], from ip: 36.21.84.202, more info at https://open.work.weixin.qq.com/devtool/query?e=40013'}
+2026-04-21 09:18:21 - news_manager - ERROR - bot.py:56 - 连接异常: 获取访问令牌失败
+2026-04-21 09:18:21 - news_manager - INFO - bot.py:59 - 5秒后尝试重连...
+2026-04-21 09:18:26 - news_manager - ERROR - bot.py:104 - 获取token失败: {'errcode': 40013, 'errmsg': 'invalid corpid, hint: [1776734306189711303705859], from ip: 36.21.84.202, more info at https://open.work.weixin.qq.com/devtool/query?e=40013'}
+2026-04-21 09:18:26 - news_manager - ERROR - bot.py:56 - 连接异常: 获取访问令牌失败
+2026-04-21 09:18:26 - news_manager - INFO - bot.py:59 - 5秒后尝试重连...
+2026-04-21 09:18:32 - news_manager - ERROR - bot.py:104 - 获取token失败: {'errcode': 40013, 'errmsg': 'invalid corpid, hint: [1776734312176914064174158], from ip: 36.21.84.202, more info at https://open.work.weixin.qq.com/devtool/query?e=40013'}
+2026-04-21 09:18:32 - news_manager - ERROR - bot.py:56 - 连接异常: 获取访问令牌失败
+2026-04-21 09:18:32 - news_manager - INFO - bot.py:59 - 5秒后尝试重连...
+2026-04-21 09:18:38 - news_manager - ERROR - bot.py:104 - 获取token失败: {'errcode': 40013, 'errmsg': 'invalid corpid, hint: [1776734317025430405817094], from ip: 36.21.84.202, more info at https://open.work.weixin.qq.com/devtool/query?e=40013'}
+2026-04-21 09:18:38 - news_manager - ERROR - bot.py:56 - 连接异常: 获取访问令牌失败
+2026-04-21 09:18:38 - news_manager - INFO - bot.py:59 - 5秒后尝试重连...
+2026-04-21 09:18:43 - news_manager - ERROR - bot.py:104 - 获取token失败: {'errcode': 40013, 'errmsg': 'invalid corpid, hint: [1776734323494183949963767], from ip: 36.21.84.202, more info at https://open.work.weixin.qq.com/devtool/query?e=40013'}
+2026-04-21 09:18:43 - news_manager - ERROR - bot.py:56 - 连接异常: 获取访问令牌失败
+2026-04-21 09:18:43 - news_manager - INFO - bot.py:59 - 5秒后尝试重连...
+2026-04-21 09:18:49 - news_manager - ERROR - bot.py:104 - 获取token失败: {'errcode': 40013, 'errmsg': 'invalid corpid, hint: [1776734329427492913583608], from ip: 36.21.84.202, more info at https://open.work.weixin.qq.com/devtool/query?e=40013'}
+2026-04-21 09:18:49 - news_manager - ERROR - bot.py:56 - 连接异常: 获取访问令牌失败
+2026-04-21 09:18:49 - news_manager - INFO - bot.py:59 - 5秒后尝试重连...
+2026-04-21 09:18:55 - news_manager - ERROR - bot.py:104 - 获取token失败: {'errcode': 40013, 'errmsg': 'invalid corpid, hint: [1776734334390121822174905], from ip: 36.21.84.202, more info at https://open.work.weixin.qq.com/devtool/query?e=40013'}
+2026-04-21 09:18:55 - news_manager - ERROR - bot.py:56 - 连接异常: 获取访问令牌失败
+2026-04-21 09:18:55 - news_manager - INFO - bot.py:59 - 5秒后尝试重连...
+2026-04-21 09:19:00 - news_manager - ERROR - bot.py:104 - 获取token失败: {'errcode': 40013, 'errmsg': 'invalid corpid, hint: [1776734340414940328299296], from ip: 36.21.84.202, more info at https://open.work.weixin.qq.com/devtool/query?e=40013'}
+2026-04-21 09:19:00 - news_manager - ERROR - bot.py:56 - 连接异常: 获取访问令牌失败
+2026-04-21 09:19:00 - news_manager - INFO - bot.py:59 - 5秒后尝试重连...
+2026-04-21 09:20:02 - news_manager - INFO - app.py:312 - ==================================================
+2026-04-21 09:20:02 - news_manager - INFO - app.py:313 - 启动新闻助手机器人...
+2026-04-21 09:20:02 - news_manager - INFO - app.py:314 - ==================================================
+2026-04-21 09:20:02 - news_manager - INFO - app.py:315 - 企业微信Bot(长连接): 已配置
+2026-04-21 09:20:02 - news_manager - INFO - app.py:316 - AI分析: 已配置
+2026-04-21 09:20:02 - news_manager - INFO - app.py:317 - 爬虫新闻源: 2 个
+2026-04-21 09:20:02 - news_manager - INFO - app.py:318 - ==================================================
+2026-04-21 09:20:02 - news_manager - INFO - bot.py:71 - 正在连接企业微信WebSocket: wss://openws.work.weixin.qq.com
+2026-04-21 09:20:02 - news_manager - INFO - bot.py:45 - 企业微信机器人已启动
+2026-04-21 09:20:02 - news_manager - INFO - app.py:324 - 企业微信长连接机器人已启动
+2026-04-21 09:20:02 - news_manager - INFO - bot.py:85 - 企业微信WebSocket连接已建立，发送订阅请求...
+2026-04-21 09:20:02 - news_manager - INFO - bot.py:129 - 订阅请求已发送
+2026-04-21 09:21:13 - news_manager - ERROR - bot.py:111 - WebSocket错误: ping/pong timed out
+2026-04-21 09:21:16 - news_manager - INFO - bot.py:115 - WebSocket连接关闭: None - None
+2026-04-21 09:21:16 - news_manager - INFO - bot.py:63 - 5秒后尝试重连...
+2026-04-21 09:21:21 - news_manager - INFO - bot.py:71 - 正在连接企业微信WebSocket: wss://openws.work.weixin.qq.com
+2026-04-21 09:21:21 - news_manager - INFO - bot.py:85 - 企业微信WebSocket连接已建立，发送订阅请求...
+2026-04-21 09:21:21 - news_manager - INFO - bot.py:129 - 订阅请求已发送
+2026-04-21 09:23:29 - news_manager - INFO - app.py:316 - ==================================================
+2026-04-21 09:23:29 - news_manager - INFO - app.py:317 - 启动新闻助手机器人...
+2026-04-21 09:23:29 - news_manager - INFO - app.py:318 - ==================================================
+2026-04-21 09:23:29 - news_manager - INFO - app.py:319 - 企业微信Bot(长连接): 已配置
+2026-04-21 09:23:29 - news_manager - INFO - app.py:320 - AI分析: 已配置
+2026-04-21 09:23:29 - news_manager - INFO - app.py:321 - 爬虫新闻源: 2 个
+2026-04-21 09:23:29 - news_manager - INFO - app.py:322 - ==================================================
+2026-04-21 09:23:29 - news_manager - INFO - bot.py:41 - 企业微信机器人已启动
+2026-04-21 09:23:29 - news_manager - INFO - app.py:328 - 企业微信长连接机器人已启动
+2026-04-21 09:23:29 - news_manager - INFO - bot.py:74 - WebSocket已连接
+2026-04-21 09:23:30 - news_manager - INFO - bot.py:75 - 认证成功
+2026-04-21 09:23:55 - news_manager - INFO - app.py:70 - 收到消息 from zhouyongqi: 新闻
+2026-04-21 09:23:55 - news_manager - INFO - app.py:38 - 开始生成每日新闻报告...
+2026-04-21 09:23:55 - news_manager - INFO - app.py:70 - 收到消息 from zhouyongqi: 新闻
+2026-04-21 09:23:55 - news_manager - INFO - news_crawler.py:150 - 开始爬取: 36氪 - https://36kr.com/
+2026-04-21 09:23:55 - news_manager - INFO - app.py:38 - 开始生成每日新闻报告...
+2026-04-21 09:23:55 - news_manager - INFO - news_crawler.py:150 - 开始爬取: 36氪 - https://36kr.com/
+2026-04-21 09:23:56 - news_manager - INFO - news_crawler.py:169 - 从36氪获取到0条新闻
+2026-04-21 09:23:56 - news_manager - INFO - news_crawler.py:169 - 从36氪获取到0条新闻
+2026-04-21 09:23:57 - news_manager - INFO - news_crawler.py:150 - 开始爬取: 知乎热榜 - https://www.zhihu.com/hot
+2026-04-21 09:23:57 - news_manager - INFO - news_crawler.py:150 - 开始爬取: 知乎热榜 - https://www.zhihu.com/hot
+2026-04-21 09:23:58 - news_manager - WARNING - news_crawler.py:48 - 获取页面失败 (尝试 1/3): https://www.zhihu.com/hot, 错误: 403 Client Error: Forbidden for url: https://www.zhihu.com/hot
+2026-04-21 09:23:58 - news_manager - WARNING - news_crawler.py:48 - 获取页面失败 (尝试 1/3): https://www.zhihu.com/hot, 错误: 403 Client Error: Forbidden for url: https://www.zhihu.com/hot
+2026-04-21 09:23:59 - news_manager - WARNING - news_crawler.py:48 - 获取页面失败 (尝试 2/3): https://www.zhihu.com/hot, 错误: 403 Client Error: Forbidden for url: https://www.zhihu.com/hot
+2026-04-21 09:23:59 - news_manager - WARNING - news_crawler.py:48 - 获取页面失败 (尝试 2/3): https://www.zhihu.com/hot, 错误: 403 Client Error: Forbidden for url: https://www.zhihu.com/hot
+2026-04-21 09:24:01 - news_manager - WARNING - news_crawler.py:48 - 获取页面失败 (尝试 3/3): https://www.zhihu.com/hot, 错误: 403 Client Error: Forbidden for url: https://www.zhihu.com/hot
+2026-04-21 09:24:01 - news_manager - ERROR - news_crawler.py:154 - 获取页面失败: 知乎热榜
+2026-04-21 09:24:01 - news_manager - WARNING - news_crawler.py:48 - 获取页面失败 (尝试 3/3): https://www.zhihu.com/hot, 错误: 403 Client Error: Forbidden for url: https://www.zhihu.com/hot
+2026-04-21 09:24:01 - news_manager - ERROR - news_crawler.py:154 - 获取页面失败: 知乎热榜
+2026-04-21 09:24:02 - news_manager - INFO - bot.py:155 - 发送Markdown消息成功
+2026-04-21 09:24:02 - news_manager - INFO - bot.py:155 - 发送Markdown消息成功

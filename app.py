@@ -20,6 +20,8 @@ class NewsBot:
     crawler: NewsCrawler
     analyzer: Optional[object] = None
     wecom_bot: Optional[WeComBot] = None
+    _last_frame: Optional[dict] = None
+    _last_chatid: Optional[str] = None
     
     def __post_init__(self):
         # AI分析器
@@ -63,8 +65,14 @@ class NewsBot:
             msg_type = message.get("msg_type", "")
             content = message.get("content", "").strip().lower() if message.get("content") else ""
             from_user = message.get("from_user", "")
+            chatid = message.get("chatid", "")
             
             logger.info(f"收到消息 from {from_user}: {content}")
+            
+            # 保存frame用于后续发送
+            if message.get("frame"):
+                self._last_frame = message["frame"]
+                self._last_chatid = chatid
             
             # 检查触发关键词
             trigger_keywords = ["新闻", "日报", "资讯", "今日", "news", "daily", "获取新闻"]
@@ -74,27 +82,23 @@ class NewsBot:
             if msg_type == "text" and content:
                 if any(kw in content for kw in trigger_keywords):
                     should_trigger = True
-            elif msg_type == "callback":
-                event_key = message.get("event_key", "")
-                if "news" in event_key.lower() or "daily" in event_key.lower():
-                    should_trigger = True
             
             if should_trigger:
                 # 在后台生成报告
-                thread = threading.Thread(target=self._generate_and_send_report)
+                thread = threading.Thread(target=self._generate_and_send_report, kwargs={"chatid": chatid})
                 thread.daemon = True
                 thread.start()
                 
         except Exception as e:
             logger.error(f"处理消息失败: {e}")
     
-    def _generate_and_send_report(self, user_id: str = None):
+    def _generate_and_send_report(self, chatid: str = None):
         """生成并发送报告"""
         try:
             report = self.generate_daily_report()
             
-            if self.wecom_bot:
-                self.wecom_bot.send_markdown(report)
+            if self.wecom_bot and self.wecom_bot.is_connected:
+                self.wecom_bot.send_markdown(report, chatid)
             else:
                 logger.warning("未配置企业微信机器人")
                 print(report)  # 终端输出

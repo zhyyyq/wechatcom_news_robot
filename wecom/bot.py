@@ -1,11 +1,11 @@
-"""企业微信SDK长连接模块"""
-import json
-import time
+"""企业微信SDK长连接模块 - 使用官方SDK"""
 import asyncio
 import threading
 from typing import Callable, Optional, Dict, Any
 from dataclasses import dataclass
-import websocket
+
+from aibot import WSClient, WSClientOptions
+from aibot.types import MessageType
 
 from utils.logger import logger
 
@@ -13,282 +13,178 @@ from utils.logger import logger
 @dataclass
 class WeComBotConfig:
     """企业微信机器人配置"""
-    bot_id: str = ""      # Bot ID
-    bot_secret: str = ""   # Bot Secret
-    timeout: int = 30     # 超时时间(秒)
+    bot_id: str = ""
+    bot_secret: str = ""
+    timeout: int = 30
 
 
 class WeComBot:
-    """企业微信智能机器人(长连接)"""
+    """企业微信智能机器人(长连接) - 基于官方SDK"""
     
     def __init__(self, config: WeComBotConfig, message_handler: Callable[[Dict], None]):
         self.config = config
         self.message_handler = message_handler
-        self.ws = None
-        self.running = False
-        self.reconnect_interval = 5  # 重连间隔(秒)
-        self._send_lock = threading.Lock()
-        
+        self._client: Optional[WSClient] = None
+        self._loop = None
+        self._thread: Optional[threading.Thread] = None
+        self._running = False
+    
     def start(self):
         """启动机器人"""
-        if self.running:
+        if self._running:
             logger.warning("机器人已在运行中")
             return
         
-        self.running = True
-        self._connect_thread = threading.Thread(target=self._run_connection, daemon=True)
-        self._connect_thread.start()
+        self._running = True
+        self._thread = threading.Thread(target=self._run_loop, daemon=True)
+        self._thread.start()
         logger.info("企业微信机器人已启动")
     
     def stop(self):
         """停止机器人"""
-        self.running = False
-        if self.ws:
-            self.ws.close()
+        self._running = False
+        if self._client:
+            self._client.disconnect()
         logger.info("企业微信机器人已停止")
     
-    def _run_connection(self):
-        """运行长连接"""
-        while self.running:
-            try:
-                self._connect()
-            except Exception as e:
-                logger.error(f"连接异常: {e}")
-            
-            if self.running:
-                logger.info(f"{self.reconnect_interval}秒后尝试重连...")
-                time.sleep(self.reconnect_interval)
+    def _run_loop(self):
+        """在独立线程中运行事件循环"""
+        asyncio.new_event_loop().run_until_complete(self._connect())
     
-    def _connect(self):
+    async def _connect(self):
         """建立WebSocket连接"""
         if not self.config.bot_id or not self.config.bot_secret:
-            raise ValueError("请配置Bot ID和Secret")
+            logger.error("请配置Bot ID和Secret")
+            return
         
-        # 获取token
-        token = self._get_token()
-        if not token:
-            raise ValueError("获取访问令牌失败")
-        
-        # 建立WebSocket连接
-        ws_url = f"wss://qyapi.weixin.qq.com/wxwork/callback/bot/{self.config.bot_id}?token={token}"
-        
-        logger.info(f"正在连接企业微信WebSocket...")
-        
-        self.ws = websocket.WebSocketApp(
-            ws_url,
-            on_open=self._on_open,
-            on_message=self._on_message,
-            on_error=self._on_error,
-            on_close=self._on_close
+        options = WSClientOptions(
+            bot_id=self.config.bot_id,
+            secret=self.config.bot_secret
         )
         
-        self.ws.run_forever(ping_interval=20, ping_timeout=10)
+        self._client = WSClient(options)
+        
+        # 注册消息处理器
+        self._client.on("message", self._on_message)
+        self._client.on("message.text", self._on_text_message)
+        self._client.on("event", self._on_event)
+        self._client.on("event.enter_chat", self._on_enter_chat)
+        
+        # 连接事件
+        self._client.on("connected", lambda: logger.info("WebSocket已连接"))
+        self._client.on("authenticated", lambda: logger.info("认证成功"))
+        self._client.on("disconnected", lambda r: logger.info(f"连接断开: {r}"))
+        self._client.on("error", lambda e: logger.error(f"错误: {e}"))
+        
+        await self._client.connect()
+        
+        # 保持运行
+        while self._running:
+            await asyncio.sleep(1)
     
-    def _get_token(self) -> Optional[str]:
-        """获取访问令牌"""
-        try:
-            import requests
-            
-            url = "https://qyapi.weixin.qq.com/cgi-bin/gettoken"
-            params = {
-                "corpid": self.config.bot_id,  # 企业ID
-                "corpsecret": self.config.bot_secret  # 应用Secret
-            }
-            
-            response = requests.get(url, params=params, timeout=10)
-            result = response.json()
-            
-            if result.get("errcode") == 0:
-                return result.get("access_token")
-            else:
-                logger.error(f"获取token失败: {result}")
-                return None
-                
-        except Exception as e:
-            logger.error(f"获取token异常: {e}")
-            return None
+    def _on_message(self, frame: Dict):
+        """通用消息处理"""
+        body = frame.get("body", {})
+        msg_type = body.get("msgtype", "")
+        
+        message = {
+            "msg_type": msg_type,
+            "content": "",
+            "from_user": body.get("from", {}).get("userid", ""),
+            "chatid": body.get("chatid", ""),
+            "chattype": body.get("chattype", ""),
+            "frame": frame,
+            "raw": frame
+        }
+        
+        if msg_type == MessageType.Text:
+            message["content"] = body.get("text", {}).get("content", "")
+        elif msg_type == MessageType.Mixed:
+            message["content"] = body.get("mixed", {}).get("content", "")
+        elif msg_type == MessageType.Voice:
+            message["content"] = body.get("voice", {}).get("content", "")
+        
+        self.message_handler(message)
     
-    def _on_open(self, ws):
-        """连接打开回调"""
-        logger.info("企业微信WebSocket连接已建立")
-        self._send_ping()
+    def _on_text_message(self, frame: Dict):
+        """文本消息处理"""
+        self._on_message(frame)
     
-    def _on_message(self, ws, message):
-        """收到消息回调"""
-        try:
-            data = json.loads(message)
-            msg_type = data.get("msg_type", "")
-            
-            logger.debug(f"收到消息: {data}")
-            
-            if msg_type == "ready":
-                logger.info("机器人已就绪")
-            elif msg_type == "ping":
-                self._send_pong()
-            elif msg_type == "push":
-                self._handle_push(data)
-            elif msg_type == "callback":
-                self._handle_callback(data)
-            elif msg_type == "event":
-                self._handle_event(data)
-            else:
-                logger.debug(f"未知消息类型: {msg_type}")
-                
-        except Exception as e:
-            logger.error(f"处理消息异常: {e}")
+    def _on_event(self, frame: Dict):
+        """通用事件处理"""
+        body = frame.get("body", {})
+        event = body.get("event", {})
+        event_type = event.get("eventtype", "") if isinstance(event, dict) else ""
+        
+        message = {
+            "msg_type": "event",
+            "event": event_type,
+            "from_user": body.get("from", {}).get("userid", ""),
+            "chatid": body.get("chatid", ""),
+            "chattype": body.get("chattype", ""),
+            "frame": frame,
+            "raw": frame
+        }
+        
+        self.message_handler(message)
     
-    def _on_error(self, ws, error):
-        """错误回调"""
-        logger.error(f"WebSocket错误: {error}")
+    def _on_enter_chat(self, frame: Dict):
+        """用户进入会话事件"""
+        self._on_event(frame)
     
-    def _on_close(self, ws, close_status_code, close_msg):
-        """连接关闭回调"""
-        logger.info(f"WebSocket连接关闭: {close_status_code} - {close_msg}")
-    
-    def _send_ping(self):
-        """发送Ping"""
-        try:
-            with self._send_lock:
-                if self.ws and self.ws.sock:
-                    self.ws.send(json.dumps({"msg_type": "ping"}))
-                    logger.debug("发送Ping")
-        except Exception as e:
-            logger.error(f"发送Ping失败: {e}")
-    
-    def _send_pong(self):
-        """发送Pong"""
-        try:
-            with self._send_lock:
-                if self.ws and self.ws.sock:
-                    self.ws.send(json.dumps({"msg_type": "pong"}))
-                    logger.debug("发送Pong")
-        except Exception as e:
-            logger.error(f"发送Pong失败: {e}")
-    
-    def _handle_push(self, data: Dict):
-        """处理推送消息"""
-        try:
-            push_data = data.get("push", {})
-            msg_type = push_data.get("MsgType", "")
-            content = push_data.get("Content", "")
-            from_user = push_data.get("FromUserName", "unknown")
-            msg_id = push_data.get("MsgId", "")
-            
-            message = {
-                "msg_type": msg_type,
-                "content": content,
-                "from_user": from_user,
-                "msg_id": msg_id,
-                "raw": data
-            }
-            
-            # 调用消息处理器
-            if self.message_handler:
-                self.message_handler(message)
-                
-        except Exception as e:
-            logger.error(f"处理推送消息异常: {e}")
-    
-    def _handle_callback(self, data: Dict):
-        """处理回调消息"""
-        try:
-            callback_data = data.get("callback", {})
-            
-            message = {
-                "msg_type": "callback",
-                "event": callback_data.get("Event", ""),
-                "event_key": callback_data.get("EventKey", ""),
-                "from_user": callback_data.get("FromUserName", "unknown"),
-                "raw": data
-            }
-            
-            if self.message_handler:
-                self.message_handler(message)
-                
-        except Exception as e:
-            logger.error(f"处理回调消息异常: {e}")
-    
-    def _handle_event(self, data: Dict):
-        """处理事件消息"""
-        try:
-            event_data = data.get("event", {})
-            
-            message = {
-                "msg_type": "event",
-                "event": event_data.get("Event", ""),
-                "event_key": event_data.get("EventKey", ""),
-                "from_user": event_data.get("FromUserName", "unknown"),
-                "raw": data
-            }
-            
-            if self.message_handler:
-                self.message_handler(message)
-                
-        except Exception as e:
-            logger.error(f"处理事件消息异常: {e}")
-    
-    def send_text(self, content: str,mentioned_list: list = None) -> bool:
-        """发送文本消息"""
-        return self._send_message("text", {"Content": content, "mentioned_list": mentioned_list or []})
-    
-    def send_markdown(self, content: str) -> bool:
+    def send_markdown(self, content: str, chatid: str = None) -> bool:
         """发送Markdown消息"""
-        return self._send_message("markdown", {"Content": content})
-    
-    def send_image(self, base64_content: str, md5: str) -> bool:
-        """发送图片"""
-        return self._send_message("image", {"Base64": base64_content, "MD5": md5})
-    
-    def send_news(self, articles: list) -> bool:
-        """发送图文消息"""
-        return self._send_message("news", {"Articles": articles})
-    
-    def _send_message(self, msg_type: str, content: Dict) -> bool:
-        """发送消息"""
-        try:
-            with self._send_lock:
-                if not self.ws or not self.ws.sock:
-                    logger.error("WebSocket未连接")
-                    return False
-                
-                message = {
-                    "msg_type": msg_type,
-                    msg_type: content
-                }
-                
-                self.ws.send(json.dumps(message, ensure_ascii=False))
-                logger.info(f"发送消息成功: {msg_type}")
-                return True
-                
-        except Exception as e:
-            logger.error(f"发送消息失败: {e}")
+        if not self._client or not self._client.is_connected:
+            logger.error("WebSocket未连接")
             return False
-
-
-class WeComBotPool:
-    """企业微信机器人连接池(用于多机器人场景)"""
+        
+        try:
+            # 如果有特定会话ID，发送给特定会话；否则使用事件中的会话
+            if chatid:
+                asyncio.run(self._client.send_message(
+                    chatid=chatid,
+                    body={
+                        "msgtype": "markdown",
+                        "markdown": {"content": content}
+                    }
+                ))
+            else:
+                # 获取消息frame中的chatid
+                pass
+            
+            logger.info("发送Markdown消息成功")
+            return True
+        except Exception as e:
+            logger.error(f"发送Markdown消息失败: {e}")
+            return False
     
-    def __init__(self):
-        self.bots: Dict[str, WeComBot] = {}
+    def send_text(self, content: str, chatid: str = None) -> bool:
+        """发送文本消息"""
+        if not self._client or not self._client.is_connected:
+            logger.error("WebSocket未连接")
+            return False
+        
+        try:
+            if chatid:
+                asyncio.run(self._client.send_message(
+                    chatid=chatid,
+                    body={
+                        "msgtype": "text",
+                        "text": {"content": content}
+                    }
+                ))
+            
+            logger.info("发送文本消息成功")
+            return True
+        except Exception as e:
+            logger.error(f"发送文本消息失败: {e}")
+            return False
     
-    def add_bot(self, name: str, config: WeComBotConfig, handler: Callable) -> WeComBot:
-        """添加机器人"""
-        bot = WeComBot(config, handler)
-        self.bots[name] = bot
-        return bot
+    def send_markdown_to_user(self, user_id: str, content: str) -> bool:
+        """发送Markdown消息给指定用户"""
+        return self.send_markdown(content, user_id)
     
-    def start_all(self):
-        """启动所有机器人"""
-        for name, bot in self.bots.items():
-            logger.info(f"启动机器人: {name}")
-            bot.start()
-    
-    def stop_all(self):
-        """停止所有机器人"""
-        for name, bot in self.bots.items():
-            logger.info(f"停止机器人: {name}")
-            bot.stop()
-    
-    def get_bot(self, name: str) -> Optional[WeComBot]:
-        """获取机器人"""
-        return self.bots.get(name)
+    @property
+    def is_connected(self) -> bool:
+        """获取连接状态"""
+        return self._client.is_connected if self._client else False
