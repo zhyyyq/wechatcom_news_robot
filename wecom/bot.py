@@ -1,6 +1,7 @@
 """企业微信SDK长连接模块 - 使用官方SDK"""
 import asyncio
 import threading
+import concurrent.futures
 from typing import Callable, Optional, Dict, Any
 from dataclasses import dataclass
 
@@ -28,8 +29,7 @@ class WeComBot:
         self._loop: Optional[asyncio.AbstractEventLoop] = None
         self._thread: Optional[threading.Thread] = None
         self._running = False
-        self._send_queue: asyncio.Queue = None
-        self._pending_futures: list = []
+        self._executor = concurrent.futures.ThreadPoolExecutor(max_workers=4)
     
     def start(self):
         """启动机器人"""
@@ -47,6 +47,7 @@ class WeComBot:
         self._running = False
         if self._client:
             self._client.disconnect()
+        self._executor.shutdown(wait=False)
         logger.info("企业微信机器人已停止")
     
     def _run_loop(self):
@@ -134,6 +135,15 @@ class WeComBot:
         """用户进入会话事件"""
         self._on_event(frame)
     
+    def _send_async(self, coro):
+        """在线程中执行异步操作"""
+        try:
+            loop = asyncio.new_event_loop()
+            loop.run_until_complete(coro)
+            loop.close()
+        except Exception as e:
+            logger.error(f"异步发送失败: {e}")
+    
     def send_markdown(self, content: str, chatid: str = None) -> bool:
         """发送Markdown消息"""
         if not self._client or not self._client.is_connected:
@@ -141,18 +151,16 @@ class WeComBot:
             return False
         
         try:
-            # 如果有特定会话ID，发送给特定会话；否则使用事件中的会话
             if chatid:
-                asyncio.run(self._client.send_message(
-                    chatid=chatid,
-                    body={
-                        "msgtype": "markdown",
-                        "markdown": {"content": content}
-                    }
-                ))
-            else:
-                # 获取消息frame中的chatid
-                pass
+                self._executor.submit(self._send_async, 
+                    self._client.send_message(
+                        chatid=chatid,
+                        body={
+                            "msgtype": "markdown",
+                            "markdown": {"content": content}
+                        }
+                    )
+                )
             
             logger.info("发送Markdown消息成功")
             return True
@@ -168,13 +176,15 @@ class WeComBot:
         
         try:
             if chatid:
-                asyncio.run(self._client.send_message(
-                    chatid=chatid,
-                    body={
-                        "msgtype": "text",
-                        "text": {"content": content}
-                    }
-                ))
+                self._executor.submit(self._send_async,
+                    self._client.send_message(
+                        chatid=chatid,
+                        body={
+                            "msgtype": "text",
+                            "text": {"content": content}
+                        }
+                    )
+                )
             
             logger.info("发送文本消息成功")
             return True
