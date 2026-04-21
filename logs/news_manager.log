@@ -128,3 +128,194 @@
 2026-04-21 10:38:59 - news_manager - INFO - news_crawler.py:47 - 解析内容<div style="width: 1000px; height: 450px; margin-left: auto; margin-right: auto; overflow: hidden; z...
 2026-04-21 10:38:59 - news_manager - INFO - news_analyzer.py:294 - 开始调用MiniMax AI分析新闻...
 2026-04-21 10:39:39 - news_manager - INFO - news_analyzer.py:307 - MiniMax AI新闻分析完成
+2026-04-21 10:45:04 - news_manager - INFO - app.py:46 - 启动新闻机器人 (东方财富)
+2026-04-21 10:45:04 - news_manager - INFO - bot.py:41 - 企业微信机器人已启动
+2026-04-21 10:45:04 - news_manager - INFO - app.py:52 - 企业微信长连接已启动
+2026-04-21 10:45:04 - news_manager - INFO - bot.py:72 - WebSocket已连接
+2026-04-21 10:45:04 - news_manager - INFO - bot.py:73 - 认证成功
+2026-04-21 10:45:34 - news_manager - INFO - app.py:28 - 触发新闻获取: @每日新闻助手 测试
+2026-04-21 10:45:34 - news_manager - INFO - news_crawler.py:45 - 开始爬取东方财富...
+2026-04-21 10:45:43 - news_manager - INFO - news_crawler.py:47 - 获取成功
+2026-04-21 10:45:43 - news_manager - INFO - news_crawler.py:48 - 解析内容<div style="width: 1000px; height: 450px; margin-left: auto; margin-right: auto; overflow: hidden; z...
+2026-04-21 10:45:43 - news_manager - INFO - news_crawler.py:56 - 开始爬微博热搜...
+2026-04-21 10:45:50 - news_manager - INFO - news_crawler.py:58 - 获取成功
+2026-04-21 10:45:50 - news_manager - INFO - news_crawler.py:59 - 解析内容<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" style="position: ...
+2026-04-21 10:45:50 - news_manager - INFO - news_crawler.py:67 - 开始爬百度热搜...
+2026-04-21 10:45:58 - news_manager - INFO - news_crawler.py:69 - 获取成功
+2026-04-21 10:45:58 - news_manager - INFO - news_crawler.py:70 - 解析内容<script>
+    if (navigator.userAgent.indexOf('Edge') > -1) {
+        var body = document.querySelect...
+2026-04-21 10:45:58 - news_manager - INFO - news_analyzer.py:295 - 开始调用MiniMax AI分析新闻...
+2026-04-21 10:46:05 - news_manager - ERROR - news_analyzer.py:312 - MiniMax AI分析失败: Error code: 400 - {'type': 'error', 'error': {'type': 'bad_request_error', 'message': 'invalid params, context window exceeds limit (2013)', 'http_code': '400'}, 'request_id': '063617e896a6738ca0ea374758e3e891'}
+2026-04-21 10:46:49 - news_manager - INFO - app.py:46 - 启动新闻机器人 (东方财富)
+2026-04-21 10:46:49 - news_manager - INFO - bot.py:41 - 企业微信机器人已启动
+2026-04-21 10:46:49 - news_manager - INFO - app.py:52 - 企业微信长连接已启动
+2026-04-21 10:46:49 - news_manager - INFO - bot.py:72 - WebSocket已连接
+2026-04-21 10:46:49 - news_manager - INFO - bot.py:73 - 认证成功
+2026-04-21 10:49:42 - news_manager - INFO - app.py:46 - 启动新闻机器人 (东方财富)
+2026-04-21 10:49:42 - news_manager - INFO - bot.py:41 - 企业微信机器人已启动
+2026-04-21 10:49:42 - news_manager - INFO - app.py:52 - 企业微信长连接已启动
+2026-04-21 10:49:43 - news_manager - INFO - bot.py:72 - WebSocket已连接
+2026-04-21 10:49:43 - news_manager - INFO - bot.py:73 - 认证成功
+2026-04-21 10:50:55 - news_manager - INFO - app.py:28 - 触发新闻获取: @每日新闻助手 测试
+2026-04-21 10:50:55 - news_manager - INFO - news_crawler.py:45 - 开始爬取东方财富...
+2026-04-21 10:51:03 - news_manager - INFO - news_crawler.py:47 - 获取成功
+2026-04-21 10:51:03 - news_manager - INFO - news_crawler.py:48 - 解析内容<div style="width: 1000px; height: 450px; margin-left: auto; margin-right: auto; overflow: hidden; z...
+2026-04-21 10:51:03 - news_manager - INFO - news_crawler.py:56 - 开始爬微博热搜...
+2026-04-21 10:51:09 - news_manager - INFO - news_crawler.py:58 - 获取成功
+2026-04-21 10:51:09 - news_manager - INFO - news_crawler.py:59 - 解析内容<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" style="position: ...
+2026-04-21 10:51:09 - news_manager - INFO - news_crawler.py:67 - 开始爬百度热搜...
+2026-04-21 10:51:17 - news_manager - INFO - news_crawler.py:69 - 获取成功
+2026-04-21 10:51:17 - news_manager - INFO - news_crawler.py:70 - 解析内容<script>
+    if (navigator.userAgent.indexOf('Edge') > -1) {
+        var body = document.querySelect...
+2026-04-21 10:51:17 - news_manager - INFO - news_analyzer.py:51 - 开始调用MiniMax AI分析新闻...
+2026-04-21 10:51:19 - news_manager - ERROR - news_analyzer.py:70 - MiniMax AI分析失败: Error code: 400 - {'type': 'error', 'error': {'type': 'bad_request_error', 'message': 'invalid params, model[MiniMax-M2.7] does not support max tokens > 196608 (2013)', 'http_code': '400'}, 'request_id': '063619274ccad23571d64591cef01fcb'}
+2026-04-21 10:53:51 - news_manager - INFO - app.py:53 - 启动新闻机器人 (东方财富)
+2026-04-21 10:53:51 - news_manager - INFO - bot.py:41 - 企业微信机器人已启动
+2026-04-21 10:53:51 - news_manager - INFO - app.py:59 - 企业微信长连接已启动
+2026-04-21 10:53:51 - news_manager - INFO - bot.py:72 - WebSocket已连接
+2026-04-21 10:53:51 - news_manager - INFO - bot.py:73 - 认证成功
+2026-04-21 10:54:01 - news_manager - INFO - app.py:28 - 触发新闻获取: @每日新闻助手 测试
+2026-04-21 10:54:01 - news_manager - INFO - news_crawler.py:45 - 开始爬取东方财富...
+2026-04-21 10:54:11 - news_manager - INFO - news_crawler.py:47 - 获取成功
+2026-04-21 10:54:11 - news_manager - INFO - news_crawler.py:48 - 解析内容<div style="width: 1000px; height: 1px; margin-left: auto; margin-right: auto; overflow: hidden; z-i...
+2026-04-21 10:54:11 - news_manager - INFO - news_crawler.py:56 - 开始爬微博热搜...
+2026-04-21 10:54:18 - news_manager - INFO - news_crawler.py:58 - 获取成功
+2026-04-21 10:54:18 - news_manager - INFO - news_crawler.py:59 - 解析内容<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" style="position: ...
+2026-04-21 10:54:18 - news_manager - INFO - news_crawler.py:67 - 开始爬百度热搜...
+2026-04-21 10:54:25 - news_manager - INFO - news_crawler.py:69 - 获取成功
+2026-04-21 10:54:25 - news_manager - INFO - news_crawler.py:70 - 解析内容<script>
+    if (navigator.userAgent.indexOf('Edge') > -1) {
+        var body = document.querySelect...
+2026-04-21 10:54:25 - news_manager - INFO - app.py:40 - 正在分析: 东方财富首页内容
+2026-04-21 10:54:25 - news_manager - INFO - news_analyzer.py:51 - 开始调用MiniMax AI分析新闻...
+2026-04-21 10:54:26 - news_manager - ERROR - news_analyzer.py:70 - MiniMax AI分析失败: Error code: 400 - {'type': 'error', 'error': {'type': 'bad_request_error', 'message': 'invalid params, model[MiniMax-M2.7] does not support max tokens > 196608 (2013)', 'http_code': '400'}, 'request_id': '063619e2c76b5a06f1f45e1978ac6657'}
+2026-04-21 10:54:26 - news_manager - INFO - app.py:40 - 正在分析: 微博热搜
+2026-04-21 10:54:26 - news_manager - INFO - news_analyzer.py:51 - 开始调用MiniMax AI分析新闻...
+2026-04-21 10:54:26 - news_manager - ERROR - news_analyzer.py:70 - MiniMax AI分析失败: Error code: 400 - {'type': 'error', 'error': {'type': 'bad_request_error', 'message': 'invalid params, model[MiniMax-M2.7] does not support max tokens > 196608 (2013)', 'http_code': '400'}, 'request_id': '063619e226dbf7f659eded2abfdcab0d'}
+2026-04-21 10:54:26 - news_manager - INFO - app.py:40 - 正在分析: 百度热搜
+2026-04-21 10:54:26 - news_manager - INFO - news_analyzer.py:51 - 开始调用MiniMax AI分析新闻...
+2026-04-21 10:54:27 - news_manager - ERROR - news_analyzer.py:70 - MiniMax AI分析失败: Error code: 400 - {'type': 'error', 'error': {'type': 'bad_request_error', 'message': 'invalid params, model[MiniMax-M2.7] does not support max tokens > 196608 (2013)', 'http_code': '400'}, 'request_id': '063619e37c5ca2adfbd05c9e17bbaab0'}
+2026-04-21 10:54:27 - news_manager - INFO - news_analyzer.py:51 - 开始调用MiniMax AI分析新闻...
+2026-04-21 10:54:27 - news_manager - ERROR - news_analyzer.py:70 - MiniMax AI分析失败: Error code: 400 - {'type': 'error', 'error': {'type': 'bad_request_error', 'message': 'invalid params, model[MiniMax-M2.7] does not support max tokens > 196608 (2013)', 'http_code': '400'}, 'request_id': '063619e384ec2685a4c8a0276552e612'}
+2026-04-21 10:56:22 - news_manager - INFO - app.py:53 - 启动新闻机器人 (东方财富)
+2026-04-21 10:56:22 - news_manager - INFO - bot.py:41 - 企业微信机器人已启动
+2026-04-21 10:56:22 - news_manager - INFO - app.py:59 - 企业微信长连接已启动
+2026-04-21 10:56:22 - news_manager - INFO - bot.py:72 - WebSocket已连接
+2026-04-21 10:56:22 - news_manager - INFO - bot.py:73 - 认证成功
+2026-04-21 10:56:34 - news_manager - INFO - app.py:28 - 触发新闻获取: @每日新闻助手 测试
+2026-04-21 10:56:34 - news_manager - INFO - news_crawler.py:45 - 开始爬取东方财富...
+2026-04-21 10:56:42 - news_manager - INFO - news_crawler.py:47 - 获取成功
+2026-04-21 10:56:42 - news_manager - INFO - news_crawler.py:48 - 解析内容移动客户端
+东方财富
+天天基金网
+东方财富证券
+东财基金
+东方财富期货
+妙想
+Choice数据
+股吧
+登录
+证券交易
+基金交易
+无障碍浏览
+ 查行情 进股吧 搜资讯
+ 热门搜索:
+航海装备板块领涨能源...
+2026-04-21 10:56:42 - news_manager - INFO - news_crawler.py:56 - 开始爬微博热搜...
+2026-04-21 10:56:49 - news_manager - INFO - news_crawler.py:58 - 获取成功
+2026-04-21 10:56:49 - news_manager - INFO - news_crawler.py:59 - 解析内容登录/注册
+微博热搜
+我的
+热搜
+文娱
+生活
+社会
+序号	关键词	
+	习近平同沙特王储兼首相穆罕默德通电话	热
+1	女子虐死男友3岁儿子被判死缓 1322893	新
+2	日本正式允许出口杀伤性武器 1...
+2026-04-21 10:56:49 - news_manager - INFO - news_crawler.py:67 - 开始爬百度热搜...
+2026-04-21 10:56:57 - news_manager - INFO - news_crawler.py:69 - 获取成功
+2026-04-21 10:56:57 - news_manager - INFO - news_crawler.py:70 - 解析内容新闻hao123地图贴吧视频图片网盘文库文心更多
+设置登录
+百度一下
+复杂问题就找文心助手，深入思考回答更优
+
+
+换一换
+最是书香能致远
+5乌克兰进入破产倒计时
+1“平均月薪20804元” 这...
+2026-04-21 10:56:57 - news_manager - INFO - app.py:40 - 正在分析: 东方财富首页内容
+2026-04-21 10:56:57 - news_manager - INFO - news_analyzer.py:51 - 开始调用MiniMax AI分析新闻...
+2026-04-21 10:56:57 - news_manager - ERROR - news_analyzer.py:70 - MiniMax AI分析失败: Error code: 400 - {'type': 'error', 'error': {'type': 'bad_request_error', 'message': 'invalid params, model[MiniMax-M2.7] does not support max tokens > 196608 (2013)', 'http_code': '400'}, 'request_id': '06361a79578772a9d0b04e13fc469920'}
+2026-04-21 10:56:57 - news_manager - INFO - app.py:40 - 正在分析: 微博热搜
+2026-04-21 10:56:57 - news_manager - INFO - news_analyzer.py:51 - 开始调用MiniMax AI分析新闻...
+2026-04-21 10:56:57 - news_manager - ERROR - news_analyzer.py:70 - MiniMax AI分析失败: Error code: 400 - {'type': 'error', 'error': {'type': 'bad_request_error', 'message': 'invalid params, model[MiniMax-M2.7] does not support max tokens > 196608 (2013)', 'http_code': '400'}, 'request_id': '06361a79f8ab3ffd68945b4fd82dbfff'}
+2026-04-21 10:56:57 - news_manager - INFO - app.py:40 - 正在分析: 百度热搜
+2026-04-21 10:56:57 - news_manager - INFO - news_analyzer.py:51 - 开始调用MiniMax AI分析新闻...
+2026-04-21 10:56:57 - news_manager - ERROR - news_analyzer.py:70 - MiniMax AI分析失败: Error code: 400 - {'type': 'error', 'error': {'type': 'bad_request_error', 'message': 'invalid params, model[MiniMax-M2.7] does not support max tokens > 196608 (2013)', 'http_code': '400'}, 'request_id': '06361a79bfc1310e54dff30d6637d488'}
+2026-04-21 10:56:57 - news_manager - INFO - news_analyzer.py:51 - 开始调用MiniMax AI分析新闻...
+2026-04-21 10:56:57 - news_manager - ERROR - news_analyzer.py:70 - MiniMax AI分析失败: Error code: 400 - {'type': 'error', 'error': {'type': 'bad_request_error', 'message': 'invalid params, model[MiniMax-M2.7] does not support max tokens > 196608 (2013)', 'http_code': '400'}, 'request_id': '06361a7905bf4ff9e04ff1f16c490f87'}
+2026-04-21 10:58:07 - news_manager - INFO - app.py:53 - 启动新闻机器人 (东方财富)
+2026-04-21 10:58:07 - news_manager - INFO - bot.py:41 - 企业微信机器人已启动
+2026-04-21 10:58:07 - news_manager - INFO - app.py:59 - 企业微信长连接已启动
+2026-04-21 10:58:07 - news_manager - INFO - bot.py:72 - WebSocket已连接
+2026-04-21 10:58:07 - news_manager - INFO - bot.py:73 - 认证成功
+2026-04-21 10:58:14 - news_manager - INFO - app.py:28 - 触发新闻获取: @每日新闻助手 测试
+2026-04-21 10:58:14 - news_manager - INFO - news_crawler.py:45 - 开始爬取东方财富...
+2026-04-21 10:58:22 - news_manager - INFO - news_crawler.py:47 - 获取成功
+2026-04-21 10:58:22 - news_manager - INFO - news_crawler.py:48 - 解析内容移动客户端
+东方财富
+天天基金网
+东方财富证券
+东财基金
+东方财富期货
+妙想
+Choice数据
+股吧
+登录
+证券交易
+基金交易
+无障碍浏览
+ 查行情 进股吧 搜资讯
+ 热门搜索:
+航海装备板块领涨能源...
+2026-04-21 10:58:22 - news_manager - INFO - news_crawler.py:56 - 开始爬微博热搜...
+2026-04-21 10:58:29 - news_manager - INFO - news_crawler.py:58 - 获取成功
+2026-04-21 10:58:29 - news_manager - INFO - news_crawler.py:59 - 解析内容登录/注册
+微博热搜
+我的
+热搜
+文娱
+生活
+社会
+序号	关键词	
+	习近平同沙特王储兼首相穆罕默德通电话	热
+1	女子虐死男友3岁儿子被判死缓 1320451	新
+2	日本正式允许出口杀伤性武器 1...
+2026-04-21 10:58:29 - news_manager - INFO - news_crawler.py:67 - 开始爬百度热搜...
+2026-04-21 10:58:37 - news_manager - INFO - news_crawler.py:69 - 获取成功
+2026-04-21 10:58:37 - news_manager - INFO - news_crawler.py:70 - 解析内容新闻hao123地图贴吧视频图片网盘文库文心更多
+设置登录
+百度一下
+复杂问题就找文心助手，深入思考回答更优
+
+
+换一换
+最是书香能致远
+5乌克兰进入破产倒计时
+1“平均月薪20804元” 这...
+2026-04-21 10:58:37 - news_manager - INFO - app.py:40 - 正在分析: 东方财富首页内容
+2026-04-21 10:58:37 - news_manager - INFO - news_analyzer.py:51 - 开始调用MiniMax AI分析新闻...
+2026-04-21 10:58:57 - news_manager - INFO - news_analyzer.py:65 - MiniMax AI新闻分析完成
+2026-04-21 10:58:57 - news_manager - INFO - app.py:40 - 正在分析: 微博热搜
+2026-04-21 10:58:57 - news_manager - INFO - news_analyzer.py:51 - 开始调用MiniMax AI分析新闻...
+2026-04-21 10:59:20 - news_manager - INFO - news_analyzer.py:65 - MiniMax AI新闻分析完成
+2026-04-21 10:59:20 - news_manager - INFO - app.py:40 - 正在分析: 百度热搜
+2026-04-21 10:59:20 - news_manager - INFO - news_analyzer.py:51 - 开始调用MiniMax AI分析新闻...
+2026-04-21 10:59:44 - news_manager - INFO - news_analyzer.py:65 - MiniMax AI新闻分析完成
+2026-04-21 10:59:44 - news_manager - INFO - news_analyzer.py:51 - 开始调用MiniMax AI分析新闻...
+2026-04-21 11:00:09 - news_manager - INFO - news_analyzer.py:65 - MiniMax AI新闻分析完成

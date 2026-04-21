@@ -35,7 +35,7 @@ async def fetch(url: str, timeout: int = 60) -> str:
         page = await browser.new_page()
         await page.goto(url)
         await page.wait_for_timeout(5000)  # 等待页面加载完成
-        return await page.inner_html("body")  # 获取页面内容
+        return await page.inner_text("body")  # 获取页面文本内容
 
 
 def crawl() -> List[NewsItem]:

@@ -17,10 +17,10 @@ class WeComBotConfig:
 @dataclass
 class AIConfig:
     """AI配置"""
-    provider: str = "openai"
+    provider: str = "minimax"
     api_key: str = ""
-    model: str = "gpt-4o-mini"
-    base_url: str = "https://api.openai.com/v1"
+    model: str = "MiniMax-Text-01"
+    base_url: str = "https://api.minimax.chat/v1"
     temperature: float = 0.7
 
 
@@ -42,10 +42,10 @@ class AppConfig:
             )
         if self.ai is None:
             self.ai = AIConfig(
-                provider=os.getenv("AI_PROVIDER", "openai"),
+                provider=os.getenv("AI_PROVIDER", "minimax"),
                 api_key=os.getenv("AI_API_KEY", ""),
-                model=os.getenv("AI_MODEL", "gpt-4o-mini"),
-                base_url=os.getenv("AI_BASE_URL", "https://api.openai.com/v1"),
+                model=os.getenv("AI_MODEL", "MiniMax-Text-01"),
+                base_url=os.getenv("AI_BASE_URL", "https://api.minimax.chat/v1"),
             )
 
 

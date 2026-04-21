@@ -27,14 +27,21 @@ def handle_message(msg: dict):
     chatid = msg.get("chatid", "")
     logger.info(f"触发新闻获取: {content}")
     wecom_bot.send_markdown("收到！正在获取新闻...", chatid)
-    threading.Thread(target=_send_news, kwargs={"chatid": chatid}, daemon=True).start()
+    threading.Thread(target=_send_news, kwargs={"chatid": chatid, 'user_prompt': content }, daemon=True).start()
 
 
-def _send_news(chatid: str = None):
+def _send_news(chatid: str = None, user_prompt: str = ""):
     news = crawl()
     if news:
         # 使用AI分析新闻
-        report = analyzer.analyze_news(str(news))
+        res = []
+        for news_item in news:
+            # 逐个分析
+            logger.info(f"正在分析: {news_item.title}")
+            report = analyzer.analyze_news(str(news_item), user_prompt)
+            res.append(report)
+        # 总结
+        report = analyzer.analyze_news(str(res), user_prompt)
         wecom_bot.send_markdown(report, chatid)
 
 
