@@ -38,41 +38,37 @@ async def fetch(url: str, timeout: int = 60) -> str:
         return await page.inner_text("body")  # 获取页面文本内容
 
 
+async def fetch_all(urls: List[tuple]) -> List[NewsItem]:
+    """并行爬取多个URL"""
+    async def fetch_one(name: str, url: str) -> NewsItem:
+        from playwright.async_api import async_playwright
+        
+        async with async_playwright() as p:
+            browser = await p.chromium.launch(channel="chrome", headless=False)
+            page = await browser.new_page()
+            await page.goto(url)
+            await page.wait_for_timeout(5000)
+            html = await page.inner_text("body")
+            return NewsItem(
+                title=name,
+                content=html,
+                source=name,
+                url=url
+            )
+    
+    tasks = [fetch_one(name, url) for name, url in urls]
+    return await asyncio.gather(*tasks)
+
+
 def crawl() -> List[NewsItem]:
-    """爬取新闻"""
-    res = []
-
-    logger.info("开始爬取东方财富...")
-    html = asyncio.run(fetch("https://www.eastmoney.com/default.html"))
-    logger.info("获取成功")
-    logger.info("解析内容" + html[:100] + "...")
-    res.append(NewsItem(
-        title="东方财富首页内容",
-        content=html,
-        source="东方财富",
-        url="https://www.eastmoney.com/default.html"
-    ))
-
-    logger.info("开始爬微博热搜...")
-    html = asyncio.run(fetch("https://s.weibo.com/top/summary?cate=realtimehot"))
-    logger.info("获取成功")
-    logger.info("解析内容" + html[:100] + "...")
-    res.append(NewsItem(
-        title="微博热搜",
-        content=html,
-        source="微博热搜",
-        url="https://s.weibo.com/top/summary?cate=realtimehot"
-    ))
-
-    logger.info("开始爬百度热搜...")
-    html = asyncio.run(fetch("https://www.baidu.com/"))
-    logger.info("获取成功")
-    logger.info("解析内容" + html[:100] + "...")
-    res.append(NewsItem(
-        title="百度热搜",
-        content=html,
-        source="百度热搜",
-        url="https://www.baidu.com/"
-    ))
-
-    return res
+    """爬取新闻（并行）"""
+    urls = [
+        ("东方财富", "https://www.eastmoney.com/default.html"),
+        ("微博热搜", "https://s.weibo.com/top/summary?cate=realtimehot"),
+        ("百度热搜", "https://www.baidu.com/"),
+    ]
+    
+    logger.info(f"开始并行爬取 {len(urls)} 个来源...")
+    res = asyncio.run(fetch_all(urls))
+    logger.info(f"并行爬取完成，获取 {len(res)} 条新闻")
+    return list(res)

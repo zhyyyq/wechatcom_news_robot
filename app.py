@@ -3,6 +3,7 @@ import threading
 import signal
 import sys
 import os
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from flask import Flask, jsonify
 
 from config import config, WeComBotConfig, AIConfig
@@ -33,13 +34,13 @@ def handle_message(msg: dict):
 def _send_news(chatid: str = None, user_prompt: str = ""):
     news = crawl()
     if news:
-        # 使用AI分析新闻
+        # 并行AI分析
         res = []
-        for news_item in news:
-            # 逐个分析
-            logger.info(f"正在分析: {news_item.title}")
-            report = analyzer.analyze_news(str(news_item), user_prompt)
-            res.append(report)
+        with ThreadPoolExecutor(max_workers=min(len(news), 4)) as executor:
+            future_to_item = {executor.submit(analyzer.analyze_news, str(item), user_prompt): item for item in news}
+            for future in as_completed(future_to_item):
+                logger.info(f"分析完成: {future_to_item[future].title}")
+                res.append(future.result())
         # 总结
         report = analyzer.analyze_news(str(res), user_prompt)
         wecom_bot.send_markdown(report, chatid)
