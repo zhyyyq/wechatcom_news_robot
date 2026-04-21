@@ -84,7 +84,10 @@ class NewsBot:
                     should_trigger = True
             
             if should_trigger:
-                # 在后台生成报告
+                # 先回复用户正在处理，然后后台生成报告
+                if self.wecom_bot and self.wecom_bot.is_connected and chatid:
+                    self.wecom_bot.send_text(f"收到！正在为您生成新闻日报，请稍候...", chatid)
+                
                 thread = threading.Thread(target=self._generate_and_send_report, kwargs={"chatid": chatid})
                 thread.daemon = True
                 thread.start()

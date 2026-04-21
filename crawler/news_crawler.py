@@ -113,6 +113,132 @@ class NewsCrawler:
         
         return news_list
     
+    def parse_eastmoney_raw(self, html: str) -> List[NewsItem]:
+        """解析东方财富新闻 - 直接返回原始HTML供AI分析"""
+        # 直接返回原始HTML内容，不做解析
+        news_list = []
+        news_list.append(NewsItem(
+            title="东方财富首页内容",
+            content=html[:8000],  # 限制内容长度
+            source="东方财富",
+            url="https://www.eastmoney.com/default.html"
+        ))
+        return news_list
+
+    def parse_tenapi_news(self, html: str) -> List[NewsItem]:
+        """解析tenapi.cn新闻API"""
+        import json
+        news_list = []
+        
+        try:
+            data = json.loads(html)
+            if data.get('code') != 200:
+                logger.warning(f"API返回错误: {data.get('msg')}")
+                return news_list
+            
+            items = data.get('data', {}).get('list', [])
+            
+            for i, item in enumerate(items[:10], 1):
+                name = item.get('name', '')
+                url = item.get('url', '')
+                hotword = item.get('hotword', '')
+                
+                content = f"热度: {hotword}" if hotword else ""
+                
+                news_list.append(NewsItem(
+                    title=f"【{i}】{name}",
+                    content=content,
+                    source="微博热搜" if 'hotword' in item else "头条新闻",
+                    url=url
+                ))
+                
+        except json.JSONDecodeError:
+            logger.error("解析JSON失败")
+        except Exception as e:
+            logger.error(f"解析新闻失败: {e}")
+        
+        return news_list
+
+    def parse_weibo_hot(self, html: str) -> List[NewsItem]:
+        """解析微博热搜"""
+        import json
+        news_list = []
+        
+        try:
+            data = json.loads(html)
+            if data.get('ok') != 1:
+                logger.warning("微博API返回错误")
+                return news_list
+            
+            band_list = data.get('data', {}).get('band_list', [])
+            
+            for i, item in enumerate(band_list[:10], 1):
+                word = item.get('word', '')
+                num = item.get('num', 0)
+                label_name = item.get('label_name', '')
+                
+                content = f"热度: {num}"
+                if label_name:
+                    content += f" | 标签: {label_name}"
+                
+                news_list.append(NewsItem(
+                    title=f"【热搜{i}】{word}",
+                    content=content,
+                    source="微博热搜",
+                    url=f"https://s.weibo.com/weibo?q={word}"
+                ))
+                
+        except json.JSONDecodeError:
+            logger.error("解析微博JSON失败")
+        except Exception as e:
+            logger.error(f"解析微博热搜失败: {e}")
+        
+        return news_list
+
+    def parse_sina_news(self, html: str) -> List[NewsItem]:
+        """解析新浪新闻API - 返回JSON格式"""
+        import json
+        news_list = []
+        
+        try:
+            # 尝试解析JSON
+            data = json.loads(html)
+            items = data.get('result', {}).get('data', []) if isinstance(data, dict) else []
+            
+            for item in items[:10]:
+                if isinstance(item, dict):
+                    title = item.get('title', '')
+                    content = item.get('intro', '') or item.get('ctime', '')
+                    url = item.get('url', '')
+                    source = item.get('media_name', '新浪新闻')
+                    
+                    news_list.append(NewsItem(
+                        title=title,
+                        content=f"{content} (来源: {source})",
+                        source="新浪新闻",
+                        url=url
+                    ))
+        except json.JSONDecodeError:
+            # 如果不是JSON，尝试从HTML中提取新闻
+            soup = BeautifulSoup(html, 'html.parser')
+            items = soup.select('div.news-item, li.news-item, div.item')[:10]
+            
+            for item in items:
+                title_elem = item.select_one('h2, h3, a.title, span')
+                if title_elem:
+                    title = title_elem.get_text(strip=True)
+                    link = item.select_one('a')
+                    url = link.get('href', '') if link else ''
+                    
+                    news_list.append(NewsItem(
+                        title=title,
+                        content="",
+                        source="新浪新闻",
+                        url=url
+                    ))
+        
+        return news_list
+    
     def parse_generic(self, html: str, source_name: str, selectors: Dict[str, str]) -> List[NewsItem]:
         """通用解析方法"""
         news_list = []
@@ -158,6 +284,10 @@ class NewsCrawler:
         parsers = {
             "36氪": self.parse_36kr,
             "知乎热榜": self.parse_zhihu,
+            "东方财富": self.parse_eastmoney_raw,
+            "新浪新闻": self.parse_sina_news,
+            "头条新闻": self.parse_tenapi_news,
+            "微博热搜": self.parse_weibo_hot,
         }
         
         parser = parsers.get(name)

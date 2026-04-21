@@ -26,18 +26,8 @@ class CrawlerConfig:
         if self.news_sources is None:
             self.news_sources = [
                 {
-                    "name": "36氪",
-                    "url": "https://36kr.com/",
-                    "selector": "div.article-item",
-                    "title_selector": "a.news-title",
-                    "content_selector": "div.article-content"
-                },
-                {
-                    "name": "知乎热榜",
-                    "url": "https://www.zhihu.com/hot",
-                    "selector": "div.List-item",
-                    "title_selector": "h2",
-                    "content_selector": "div.RichText"
+                    "name": "微博热搜",
+                    "url": "https://weibo.com/ajax/statuses/hot_band"
                 }
             ]
 

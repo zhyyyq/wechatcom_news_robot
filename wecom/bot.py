@@ -25,9 +25,11 @@ class WeComBot:
         self.config = config
         self.message_handler = message_handler
         self._client: Optional[WSClient] = None
-        self._loop = None
+        self._loop: Optional[asyncio.AbstractEventLoop] = None
         self._thread: Optional[threading.Thread] = None
         self._running = False
+        self._send_queue: asyncio.Queue = None
+        self._pending_futures: list = []
     
     def start(self):
         """启动机器人"""
