@@ -138,7 +138,7 @@ class WeComBot:
                         chatid=chatid,
                         body={
                             "msgtype": "markdown",
-                            "text": {"content": content}
+                            "markdown": {"content": content}
                         }
                     )
                 )

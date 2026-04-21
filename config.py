@@ -59,14 +59,33 @@ class AppConfig:
             )
         if not self.news_sources:
             self.news_sources = [
+                # 国内财经
                 NewsSource("东方财富", "https://www.eastmoney.com/default.html"),
+                NewsSource("新浪财经", "https://finance.sina.com.cn/"),
+                NewsSource("凤凰财经", "https://finance.ifeng.com/"),
+                NewsSource("和讯网", "https://www.hexun.com/"),
+                NewsSource("中国外汇网", "https://www.chinamoney.com.cn/chinese/index.html"),
+                # 国内热点
                 NewsSource("微博热搜", "https://s.weibo.com/top/summary?cate=realtimehot"),
-                NewsSource("百度热搜", "https://www.baidu.com/"),
-                NewsSource("知乎热榜", "https://www.zhihu.com/hot"),
-                NewsSource("36氪", "https://36kr.com/"),
+                NewsSource("百度热搜", "https://top.baidu.com/board?tab=realtime"),
                 NewsSource("腾讯新闻", "https://news.qq.com/"),
                 NewsSource("网易新闻", "https://news.163.com/"),
-                NewsSource("新浪财经", "https://finance.sina.com.cn/"),
+                NewsSource("澎湃新闻", "https://www.thepaper.cn/"),
+                NewsSource("界面新闻", "https://www.jiemian.com/"),
+                NewsSource("钛媒体", "https://www.tmtpost.com/"),
+                NewsSource("虎嗅", "https://www.huxiu.com/"),
+                NewsSource("财经网", "https://www.caing.com/"),
+                # 国际媒体
+                NewsSource("BBC中文", "https://www.bbc.com/zhongwen/simp"),
+                NewsSource("联合早报", "https://www.zaobao.com/"),
+                NewsSource("纽约时报中文", "https://cn.nytimes.com/"),
+                NewsSource("金融时报中文", "https://www.ftchinese.com/"),
+                NewsSource("路透社中文", "https://www.reuters.com/"),
+                NewsSource("德国之声中文", "https://www.dw.com/zh/"),
+                NewsSource("法广中文", "https://www.rfi.fr/cn/"),
+                NewsSource("日本共同社", "https://china.kyodonews.net/"),
+                NewsSource("韩联社中文", "https://cn.yna.co.kr/"),
+                NewsSource("俄罗斯卫星通讯社", "https://sputniknews.cn/"),
             ]
 
 
