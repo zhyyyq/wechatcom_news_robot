@@ -137,7 +137,7 @@ class WeComBot:
                     self._client.send_message(
                         chatid=chatid,
                         body={
-                            "msgtype": "text",
+                            "msgtype": "markdown",
                             "text": {"content": content}
                         }
                     )
