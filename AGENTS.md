@@ -2,19 +2,21 @@
 
 ## 项目概述
 
-基于企业微信 SDK 长连接模式的新闻助手，自动爬取多源新闻、AI 生成日报并推送到企业微信。
+基于企业微信 SDK **长连接模式**的新闻助手，自动爬取多源新闻、AI 生成日报并推送到企业微信。
+
+> **入口说明**: 仅通过企业微信长连接接收用户消息并推送日报，不提供 HTTP API 入口。
 
 ## 核心架构
 
 ```
-app.py (Flask主程序 + 定时任务)
+app.py (主程序)
 ├── WeComBot (企业微信长连接 WebSocket 机器人)
 │   └── aibot SDK / WSClient
 ├── NewsCrawler (并行爬虫模块)
 │   └── Playwright + Chromium 渲染抓取
 ├── NewsAnalyzer (AI 新闻分析)
 │   └── MiniMax-Text-01 / OpenAI 兼容 API
-└── Flask API Routes
+└── 定时任务 (APScheduler)
 ```
 
 ## 关键命令
@@ -34,16 +36,12 @@ playwright install chromium
 
 | 变量 | 说明 | 必需 |
 |------|------|------|
-| `WECOM_BOT_ID` | 企业微信机器人 ID | 长连接必需 |
-| `WECOM_BOT_SECRET` | 机器人密钥 | 长连接必需 |
-| `AI_API_KEY` | MiniMax API 密钥 | AI 分析必需 |
-| `AI_PROVIDER` | AI 提供商 | 默认 minimax |
+| `WECOM_BOT_ID` | 企业微信机器人 ID | ✅ 必需 |
+| `WECOM_BOT_SECRET` | 机器人密钥 | ✅ 必需 |
+| `AI_API_KEY` | MiniMax API 密钥 | ✅ 必需 |
 | `AI_MODEL` | 模型名 | 默认 MiniMax-Text-01 |
 | `AI_BASE_URL` | API 地址 | 默认 https://api.minimax.chat/v1 |
 | `SCHEDULE_TIMES` | 定时推送时间（逗号分隔） | 默认 08:00,12:00,18:00 |
-| `NEWS_SOURCES` | 自定义新闻源 | 默认 25 个内置源 |
-| `HOST` | 服务地址 | 默认 0.0.0.0 |
-| `PORT` | 服务端口 | 默认 5000 |
 
 ## 新闻源配置
 
@@ -62,7 +60,7 @@ NEWS_SOURCES=东方财富::https://www.eastmoney.com|BBC中文::https://www.bbc.
 
 **国际类（11）**: BBC中文、联合早报、纽约时报中文、金融时报中文、路透社中文、德国之声中文、法广中文、日本共同社、韩联社中文、俄罗斯卫星通讯社
 
-## 用户命令
+## 用户命令（企业微信发送）
 
 | 命令 | 说明 |
 |------|------|
@@ -72,18 +70,6 @@ NEWS_SOURCES=东方财富::https://www.eastmoney.com|BBC中文::https://www.bbc.
 | `刷新` | 强制刷新缓存 |
 | `状态` | 查看服务状态 |
 | `帮助` | 显示帮助 |
-
-## API 路由
-
-| 端点 | 方法 | 说明 |
-|------|------|------|
-| `/` | GET | 服务状态 + 连接状态 |
-| `/health` | GET | 健康检查 |
-| `/api/sources` | GET | 列出新闻源 |
-| `/api/sources/<name>/toggle` | POST | 开关新闻源 |
-| `/api/task/<id>` | GET | 查询任务状态 |
-| `/api/tasks` | GET | 列出最近 10 个任务 |
-| `/api/cache/refresh` | POST | 刷新缓存 |
 
 ## 核心模块
 
@@ -107,18 +93,13 @@ NEWS_SOURCES=东方财富::https://www.eastmoney.com|BBC中文::https://www.bbc.
 - `analyze_news(content, user_prompt)` 生成 Markdown 日报
 - 自动去除 `</think>` 标签（Think 模型的思考过程）
 
-## 性能优化
-
-- **并行爬取**: `asyncio.gather` 并行爬取所有新闻源
-- **并行分析**: `ThreadPoolExecutor` 并行调用 AI 分析（最多 8 线程）
-- **内容分批**: 每批最多 30000 字符，避免单次请求过长
-- **新闻去重**: MD5 哈希去重重复标题
-- **缓存机制**: 5 分钟 TTL 缓存避免重复爬取
-
 ## 消息处理流程
 
 ```
-用户发送消息
+企业微信用户发送消息
+    │
+    ▼
+WeComBot WebSocket 接收
     │
     ▼
 handle_message() 解析命令
@@ -148,12 +129,33 @@ handle_message() 解析命令
         汇总生成日报
                 │
                 ▼
-        send_markdown() 推送
+        send_markdown() 推送日报
 ```
 
 ## 定时任务
 
-使用 APScheduler CronTrigger，每日按 `SCHEDULE_TIMES` 设置的时间自动推送新闻。
+使用 APScheduler BackgroundScheduler + CronTrigger，每日按 `SCHEDULE_TIMES` 设置的时间自动推送新闻。
+
+| 配置项 | 说明 |
+|--------|------|
+| 调度器 | BackgroundScheduler（后台运行） |
+| 触发器 | CronTrigger（精确到分钟） |
+| 时间格式 | HH:MM，逗号分隔多个时间点 |
+| 默认时间 | 08:00, 12:00, 18:00 |
+
+**定时推送流程**:
+```
+定时触发 _scheduled_task()
+    │
+    ▼
+_send_news(scheduled=True)
+    │
+    ▼
+自动在日报前添加时间戳: "📅 2026-04-21 08:00 自动日报"
+    │
+    ▼
+send_markdown() 推送
+```
 
 ## 日志
 
@@ -162,7 +164,7 @@ handle_message() 解析命令
 
 ## 关键 Gotchas
 
-1. **Bot 懒初始化**: `WeComBot` 在 `app.py` 启动时直接初始化并连接
+1. **唯一入口**: 仅通过企业微信长连接接收消息，不提供 HTTP API
 2. **Playwright 依赖**: 首次运行需要 `playwright install chromium`
 3. **异步爬虫**: `crawl()` 使用 `asyncio.run()` 阻塞调用
 4. **内容截断**: Playwright 抓取时截断到 3000 字符
