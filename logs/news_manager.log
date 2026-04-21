@@ -816,3 +816,147 @@ Choice数据
 2026-04-21 14:33:34 - news_manager - INFO - news_analyzer.py:52 - 开始调用MiniMax AI分析新闻...
 2026-04-21 14:33:39 - news_manager - ERROR - bot.py:104 - 异步发送失败: Reply ack error: errcode=44004, errmsg=empty content, hint: [1776753214245181033363364], from ip: 36.21.84.202, more info at https://open.work.weixin.qq.com/devtool/query?e=44004
 2026-04-21 14:34:01 - news_manager - INFO - news_analyzer.py:67 - MiniMax AI新闻分析完成
+2026-04-21 15:38:25 - news_manager - INFO - app.py:347 - 启动新闻机器人
+2026-04-21 15:38:25 - news_manager - INFO - bot.py:34 - 企业微信机器人已启动
+2026-04-21 15:38:25 - news_manager - INFO - app.py:353 - 企业微信长连接已启动
+2026-04-21 15:38:25 - news_manager - INFO - app.py:362 - 定时任务已设置: 08:00
+2026-04-21 15:38:25 - news_manager - INFO - app.py:362 - 定时任务已设置: 12:00
+2026-04-21 15:38:25 - news_manager - INFO - app.py:362 - 定时任务已设置: 18:00
+2026-04-21 15:38:26 - news_manager - INFO - bot.py:65 - WebSocket已连接
+2026-04-21 15:38:26 - news_manager - INFO - bot.py:66 - 认证成功
+2026-04-21 15:38:41 - news_manager - INFO - app.py:65 - 收到消息: @每日新闻助手 金正恩的爱恨情仇
+2026-04-21 15:38:41 - news_manager - INFO - news_crawler.py:50 - 开始并行爬取 25 个来源: ['东方财富', '新浪财经', '凤凰财经', '和讯网', '中国外汇网', '微博热搜', '百度热搜', '腾讯新闻', '网易新闻', '澎湃新闻', '界面新闻', '钛媒体', '虎嗅', '财经网', 'BBC中文', '联合早报', '纽约时报中文', '金融时报中文', '路透社中文', '德国之声中文', '法广中文', '日本共同社', '韩联社中文', '俄罗斯卫星通讯社', '百度搜索']
+2026-04-21 15:43:36 - news_manager - INFO - app.py:331 - 收到信号 2，正在关闭...
+2026-04-21 15:43:36 - news_manager - INFO - bot.py:42 - 企业微信机器人已停止
+2026-04-21 15:43:41 - news_manager - INFO - app.py:345 - 启动新闻机器人
+2026-04-21 15:43:41 - news_manager - INFO - bot.py:34 - 企业微信机器人已启动
+2026-04-21 15:43:41 - news_manager - INFO - app.py:351 - 企业微信长连接已启动
+2026-04-21 15:43:41 - news_manager - INFO - app.py:360 - 定时任务已设置: 08:00
+2026-04-21 15:43:41 - news_manager - INFO - app.py:360 - 定时任务已设置: 12:00
+2026-04-21 15:43:41 - news_manager - INFO - app.py:360 - 定时任务已设置: 18:00
+2026-04-21 15:43:41 - news_manager - INFO - bot.py:65 - WebSocket已连接
+2026-04-21 15:43:42 - news_manager - INFO - bot.py:66 - 认证成功
+2026-04-21 15:44:08 - news_manager - INFO - app.py:63 - 收到消息: @每日新闻助手 金正恩的爱恨情仇
+2026-04-21 15:44:08 - news_manager - INFO - news_crawler.py:52 - 开始并行爬取 25 个来源: ['东方财富', '新浪财经', '凤凰财经', '和讯网', '中国外汇网', '微博热搜', '百度热搜', '腾讯新闻', '网易新闻', '澎湃新闻', '界面新闻', '钛媒体', '虎嗅', '财经网', 'BBC中文', '联合早报', '纽约时报中文', '金融时报中文', '路透社中文', '德国之声中文', '法广中文', '日本共同社', '韩联社中文', '俄罗斯卫星通讯社', '百度搜索']
+2026-04-21 15:44:23 - news_manager - INFO - news_crawler.py:40 - 爬取完成: 百度热搜 (https://top.baidu.com/board?tab=realtime)
+2026-04-21 15:44:23 - news_manager - INFO - news_crawler.py:41 - 内容预览: 新闻
+hao123
+地图
+视频
+贴吧
+学术
+更多
+百度首页
+登录
+首页热搜小说电影电视剧
+首页热搜
+小说电影电视剧
+热搜榜
+类型
+全部类型
+热搜榜 / 全部类型
+7904527
+热搜指数
+最是书香能致...
+2026-04-21 15:44:23 - news_manager - INFO - news_crawler.py:40 - 爬取完成: 和讯网 (https://www.hexun.com/)
+2026-04-21 15:44:23 - news_manager - INFO - news_crawler.py:41 - 内容预览: 公众号
+注册
+股?票 ?
+热门： 新材料加速布局 TOPCon扩产 近端次新独家梳理
+新闻
+时事
+视频
+评论
+股票
+7×24
+港股
+脱水
+基金
+财富
+理财
+路演
+IPO
+科技
+债券
+消费
+期货
+美股
+...
+2026-04-21 15:44:29 - news_manager - INFO - news_crawler.py:40 - 爬取完成: 澎湃新闻 (https://www.thepaper.cn/)
+2026-04-21 15:44:29 - news_manager - INFO - news_crawler.py:41 - 内容预览: 下载客户端
+
+登录
+
+无障碍
+反馈
+
+微视频丨山河迎忠魂
+
+学习手记｜领会总书记对服务业发展的战略擘画中国经济的“活力橱窗”丨喻见中国经济
+
+一季度我国工业稳中提速 结构不断优化首席记者谈首季经济·产...
+2026-04-21 15:44:31 - news_manager - INFO - news_crawler.py:40 - 爬取完成: 虎嗅 (https://www.huxiu.com/)
+2026-04-21 15:44:31 - news_manager - INFO - news_crawler.py:41 - 内容预览: 访问验证
+
+别离开，为了更好的访问体验，请进行验证，通过后即可继续访问网页
+
+请求时间: 2026-04-21 15:44:21
+TraceID: 2f5e3b8017767574610027274e...
+2026-04-21 15:44:42 - news_manager - INFO - news_crawler.py:40 - 爬取完成: 俄罗斯卫星通讯社 (https://sputniknews.cn/)
+2026-04-21 15:44:42 - news_manager - INFO - news_crawler.py:41 - 内容预览: 俄罗斯卫星通讯社
+简体
+繁體
+中国
+俄罗斯
+俄中关系
+国际
+评论
+多媒体
+播客
+美国和以色列对伊朗发动袭击
+俄罗斯在乌克兰的特别军事行动
+俄总参谋长宣布俄军已完全解放卢甘斯克人民共和国
+30
+俄联邦安...
+2026-04-21 15:44:43 - news_manager - INFO - news_crawler.py:40 - 爬取完成: 中国外汇网 (https://www.chinamoney.com.cn/chinese/index.html)
+2026-04-21 15:44:43 - news_manager - INFO - news_crawler.py:41 - 内容预览:  
+  
+首页
+披露
+数据
+基准
+自律
+服务
+关于
+银行间市场概览
+外汇市场行情
+本币市场行情
+活跃债券价格 
+2026-04-21 15:44
+26附息国债01
+1Y
+
+1.1375
+
+0.15
+2...
+2026-04-21 15:44:54 - news_manager - INFO - news_crawler.py:40 - 爬取完成: 微博热搜 (https://s.weibo.com/top/summary?cate=realtimehot)
+2026-04-21 15:44:54 - news_manager - INFO - news_crawler.py:41 - 内容预览: 微博热搜
+我的
+热搜
+文娱
+生活
+社会
+序号	关键词	
+	中方支持一切有利于恢复和平的努力	热
+1	挪用1700万打赏女孩父亲已基本破产 2086761	新
+2	国内油价2026年首次下调 95429...
+2026-04-21 15:45:25 - news_manager - INFO - news_crawler.py:54 - 并行爬取完成，获取 7 条新闻
+2026-04-21 15:45:25 - news_manager - INFO - app.py:264 - 新闻去重后: 7/7 条
+2026-04-21 15:45:25 - news_manager - INFO - app.py:176 - 按长度分批: 1 批, 新闻数: 7
+2026-04-21 15:45:25 - news_manager - INFO - app.py:178 - 合并为 1 个批次，每批最多30000 chars
+2026-04-21 15:45:25 - news_manager - INFO - news_analyzer.py:54 - 开始调用MiniMax AI分析新闻...
+2026-04-21 15:46:14 - news_manager - INFO - news_analyzer.py:72 - MiniMax AI新闻分析完成
+2026-04-21 15:46:14 - news_manager - INFO - news_analyzer.py:54 - 开始调用MiniMax AI分析新闻...
+2026-04-21 15:46:18 - news_manager - ERROR - news_analyzer.py:76 - MiniMax AI分析失败: Error code: 529 - {'type': 'error', 'error': {'type': 'overloaded_error', 'message': '当前时段请求拥挤，极速版套餐可使用highspeed模型，享受更稳定的响应体验。https://platform.minimaxi.com/subscribe/token-plan (2064)', 'http_code': '529'}, 'request_id': '06365e495621c84e3e9ae73b2cd4d345'}
+2026-04-21 15:46:19 - news_manager - ERROR - bot.py:97 - 异步发送失败: Reply ack error: errcode=40008, errmsg=invalid message type, hint: [1776757574245180022315421], from ip: 36.21.14.198, more info at https://open.work.weixin.qq.com/devtool/query?e=40008

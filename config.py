@@ -86,6 +86,8 @@ class AppConfig:
                 NewsSource("日本共同社", "https://china.kyodonews.net/"),
                 NewsSource("韩联社中文", "https://cn.yna.co.kr/"),
                 NewsSource("俄罗斯卫星通讯社", "https://sputniknews.cn/"),
+                # 搜索引擎
+                NewsSource("百度搜索", "https://www.baidu.com/s?wd=queryContent"),
             ]
 
 

@@ -4,15 +4,14 @@ import signal
 import sys
 import os
 import time
-import re
 import hashlib
 from datetime import datetime
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from typing import List
 from flask import Flask, jsonify
 from apscheduler.schedulers.background import BackgroundScheduler
 from apscheduler.triggers.cron import CronTrigger
-
-from config import config, WeComBotConfig, AIConfig
+from config import config
 from crawler.news_crawler import crawl, NewsItem
 from wecom.bot import WeComBot
 from ai.news_analyzer import create_analyzer
@@ -107,13 +106,11 @@ def _parse_command(content: str):
     """解析命令"""
     content = content.strip().lower()
     
-    if content in ["新闻", "日报", "资讯", "今日", "news", "daily", "获取新闻", "刷新"]:
-        return ("news", "")
-    if content in ["帮助", "help", "?"]:
+    if content == "help":
         return ("help", "")
-    if content in ["状态", "status"]:
+    if content == "status":
         return ("status", "")
-    if content.startswith("刷新"):
+    if content == "刷新":
         return ("refresh", content[2:].strip())
     
     return ("news", content)
@@ -127,7 +124,7 @@ def _send_news(chatid: str = None, user_prompt: str = "", task_id: str = None, s
             task_status[task_id] = {"status": "crawling", "chatid": chatid, "progress": "正在爬取新闻"}
         
         # 使用缓存或重新爬取
-        news = _get_cached_news()
+        news = _get_cached_news(user_prompt)
         
         if not news:
             wecom_bot.send_markdown("⚠️ 暂未获取到新闻，请稍后重试", chatid)
@@ -246,7 +243,7 @@ def _send_raw_news(chatid: str, news: List[NewsItem]):
     wecom_bot.send_markdown("\n".join(lines), chatid)
 
 
-def _get_cached_news() -> List[NewsItem]:
+def _get_cached_news(user_prompt: str = "") -> List[NewsItem]:
     """获取新闻（带缓存）"""
     global news_cache
     now = time.time()
@@ -254,7 +251,7 @@ def _get_cached_news() -> List[NewsItem]:
         logger.info(f"使用缓存新闻 {len(news_cache['data'])} 条")
         return news_cache["data"]
 
-    news = crawl()
+    news = crawl(user_prompt)
     if news:
         seen = set()
         unique_news = []
