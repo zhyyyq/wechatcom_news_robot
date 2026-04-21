@@ -97,10 +97,10 @@ def _send_news(chatid: str = None, user_prompt: str = "", task_id: str = None):
                     if task_id:
                         task_status[task_id]["completed"] = completed
                         task_status[task_id]["progress"] = f"分析中 {completed}/{len(news)}"
-                    wecom_bot.send_text(f"✅ {future_to_item[future].title} 分析完成 ({completed}/{len(news)})", chatid)
+                    wecom_bot.send_markdown(f"✅ {future_to_item[future].title} 分析完成 ({completed}/{len(news)})", chatid)
                 except Exception as e:
                     logger.error(f"分析失败: {e}")
-                    wecom_bot.send_text(f"❌ 分析超时或失败", chatid)
+                    wecom_bot.send_markdown(f"❌ 分析超时或失败", chatid)
         
         if not res:
             wecom_bot.send_markdown("⚠️ 新闻分析失败，请稍后重试", chatid)

@@ -54,8 +54,8 @@ class NewsAnalyzer:
                 model=self.model,
                 messages=[
                     {"role": "system", "content": self.SYSTEM_PROMPT},
-                    {"role": "user", "content": f"请分析以下新闻列表，生成今日新闻日报：\n\n{news_content}"},
-                    {"role": "user", "content": f"用户额外提示：{user_prompt}"} if user_prompt else {}
+                    {"role": "user", "content": f"以下为最新的新闻列表：\n\n{news_content}"},
+                    {"role": "user", "content": f"完成用户的需求：{user_prompt}"} if user_prompt else {}
                 ],
                 temperature=self.temperature
             )

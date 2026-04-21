@@ -400,3 +400,98 @@ Choice数据
 2026-04-21 11:21:22 - news_manager - INFO - app.py:60 - 企业微信长连接已启动
 2026-04-21 11:21:22 - news_manager - INFO - bot.py:72 - WebSocket已连接
 2026-04-21 11:21:22 - news_manager - INFO - bot.py:73 - 认证成功
+2026-04-21 11:21:46 - news_manager - INFO - app.py:54 - 启动新闻机器人 (东方财富)
+2026-04-21 11:21:46 - news_manager - INFO - bot.py:41 - 企业微信机器人已启动
+2026-04-21 11:21:46 - news_manager - INFO - app.py:60 - 企业微信长连接已启动
+2026-04-21 11:21:47 - news_manager - INFO - bot.py:72 - WebSocket已连接
+2026-04-21 11:21:47 - news_manager - INFO - bot.py:73 - 认证成功
+2026-04-21 11:22:15 - news_manager - INFO - app.py:29 - 触发新闻获取: @每日新闻助手 乌克兰
+2026-04-21 11:22:15 - news_manager - INFO - news_crawler.py:70 - 开始并行爬取 3 个来源...
+2026-04-21 11:22:22 - news_manager - INFO - news_crawler.py:72 - 并行爬取完成，获取 3 条新闻
+2026-04-21 11:22:22 - news_manager - INFO - news_analyzer.py:51 - 开始调用MiniMax AI分析新闻...
+2026-04-21 11:22:22 - news_manager - INFO - news_analyzer.py:51 - 开始调用MiniMax AI分析新闻...
+2026-04-21 11:22:22 - news_manager - INFO - news_analyzer.py:51 - 开始调用MiniMax AI分析新闻...
+2026-04-21 11:22:25 - news_manager - ERROR - news_analyzer.py:70 - MiniMax AI分析失败: Error code: 529 - {'type': 'error', 'error': {'type': 'overloaded_error', 'message': '当前时段请求拥挤，极速版套餐可使用highspeed模型，享受更稳定的响应体验。https://platform.minimaxi.com/subscribe/token-plan (2064)', 'http_code': '529'}, 'request_id': '06362070d53616633522e04fb6e16299'}
+2026-04-21 11:22:25 - news_manager - INFO - app.py:42 - 分析完成: 微博热搜
+2026-04-21 11:22:25 - news_manager - ERROR - news_analyzer.py:70 - MiniMax AI分析失败: Error code: 529 - {'type': 'error', 'error': {'type': 'overloaded_error', 'message': '当前时段请求拥挤，极速版套餐可使用highspeed模型，享受更稳定的响应体验。https://platform.minimaxi.com/subscribe/token-plan (2064)', 'http_code': '529'}, 'request_id': '063620715c96b37c4823e2b59adf4dc8'}
+2026-04-21 11:22:25 - news_manager - INFO - app.py:42 - 分析完成: 百度热搜
+2026-04-21 11:22:27 - news_manager - ERROR - news_analyzer.py:70 - MiniMax AI分析失败: Error code: 529 - {'type': 'error', 'error': {'type': 'overloaded_error', 'message': '当前时段请求拥挤，极速版套餐可使用highspeed模型，享受更稳定的响应体验。https://platform.minimaxi.com/subscribe/token-plan (2064)', 'http_code': '529'}, 'request_id': '063620725a4f915b5910a585d42f7cac'}
+2026-04-21 11:22:27 - news_manager - INFO - app.py:42 - 分析完成: 东方财富
+2026-04-21 11:22:27 - news_manager - INFO - news_analyzer.py:51 - 开始调用MiniMax AI分析新闻...
+2026-04-21 11:22:29 - news_manager - ERROR - news_analyzer.py:70 - MiniMax AI分析失败: Error code: 529 - {'type': 'error', 'error': {'type': 'overloaded_error', 'message': '当前时段请求拥挤，极速版套餐可使用highspeed模型，享受更稳定的响应体验。https://platform.minimaxi.com/subscribe/token-plan (2064)', 'http_code': '529'}, 'request_id': '06362075d8e157118e98ec6ee0fa7dd5'}
+2026-04-21 11:24:01 - news_manager - INFO - app.py:29 - 触发新闻获取: @每日新闻助手 今日乌克兰
+2026-04-21 11:24:01 - news_manager - INFO - news_crawler.py:70 - 开始并行爬取 3 个来源...
+2026-04-21 11:24:05 - news_manager - INFO - news_crawler.py:72 - 并行爬取完成，获取 3 条新闻
+2026-04-21 11:24:05 - news_manager - INFO - news_analyzer.py:51 - 开始调用MiniMax AI分析新闻...
+2026-04-21 11:24:05 - news_manager - INFO - news_analyzer.py:51 - 开始调用MiniMax AI分析新闻...
+2026-04-21 11:24:05 - news_manager - INFO - news_analyzer.py:51 - 开始调用MiniMax AI分析新闻...
+2026-04-21 11:24:07 - news_manager - ERROR - news_analyzer.py:70 - MiniMax AI分析失败: Error code: 529 - {'type': 'error', 'error': {'type': 'overloaded_error', 'message': '当前时段请求拥挤，极速版套餐可使用highspeed模型，享受更稳定的响应体验。https://platform.minimaxi.com/subscribe/token-plan (2064)', 'http_code': '529'}, 'request_id': '063620d7754e9ecc29a5c50e74b5f4de'}
+2026-04-21 11:24:07 - news_manager - INFO - app.py:42 - 分析完成: 微博热搜
+2026-04-21 11:24:17 - news_manager - INFO - news_analyzer.py:66 - MiniMax AI新闻分析完成
+2026-04-21 11:24:17 - news_manager - INFO - app.py:42 - 分析完成: 百度热搜
+2026-04-21 11:24:26 - news_manager - INFO - news_analyzer.py:66 - MiniMax AI新闻分析完成
+2026-04-21 11:24:26 - news_manager - INFO - app.py:42 - 分析完成: 东方财富
+2026-04-21 11:24:26 - news_manager - INFO - news_analyzer.py:51 - 开始调用MiniMax AI分析新闻...
+2026-04-21 11:24:44 - news_manager - INFO - news_analyzer.py:66 - MiniMax AI新闻分析完成
+2026-04-21 11:25:13 - news_manager - INFO - app.py:29 - 触发新闻获取: @每日新闻助手 今日大瓜
+2026-04-21 11:25:13 - news_manager - INFO - news_crawler.py:70 - 开始并行爬取 3 个来源...
+2026-04-21 11:25:17 - news_manager - INFO - news_crawler.py:72 - 并行爬取完成，获取 3 条新闻
+2026-04-21 11:25:17 - news_manager - INFO - news_analyzer.py:51 - 开始调用MiniMax AI分析新闻...
+2026-04-21 11:25:17 - news_manager - INFO - news_analyzer.py:51 - 开始调用MiniMax AI分析新闻...
+2026-04-21 11:25:17 - news_manager - INFO - news_analyzer.py:51 - 开始调用MiniMax AI分析新闻...
+2026-04-21 11:25:23 - news_manager - INFO - news_analyzer.py:66 - MiniMax AI新闻分析完成
+2026-04-21 11:25:23 - news_manager - INFO - app.py:42 - 分析完成: 微博热搜
+2026-04-21 11:25:36 - news_manager - INFO - news_analyzer.py:66 - MiniMax AI新闻分析完成
+2026-04-21 11:25:36 - news_manager - INFO - app.py:42 - 分析完成: 百度热搜
+2026-04-21 11:25:53 - news_manager - INFO - news_analyzer.py:66 - MiniMax AI新闻分析完成
+2026-04-21 11:25:53 - news_manager - INFO - app.py:42 - 分析完成: 东方财富
+2026-04-21 11:25:53 - news_manager - INFO - news_analyzer.py:51 - 开始调用MiniMax AI分析新闻...
+2026-04-21 11:26:14 - news_manager - INFO - news_analyzer.py:66 - MiniMax AI新闻分析完成
+2026-04-21 11:27:11 - news_manager - INFO - app.py:29 - 触发新闻获取: @每日新闻助手 今日娱乐圈八卦
+2026-04-21 11:27:11 - news_manager - INFO - news_crawler.py:70 - 开始并行爬取 3 个来源...
+2026-04-21 11:27:14 - news_manager - INFO - news_crawler.py:72 - 并行爬取完成，获取 3 条新闻
+2026-04-21 11:27:14 - news_manager - INFO - news_analyzer.py:51 - 开始调用MiniMax AI分析新闻...
+2026-04-21 11:27:14 - news_manager - INFO - news_analyzer.py:51 - 开始调用MiniMax AI分析新闻...
+2026-04-21 11:27:14 - news_manager - INFO - news_analyzer.py:51 - 开始调用MiniMax AI分析新闻...
+2026-04-21 11:27:21 - news_manager - INFO - news_analyzer.py:66 - MiniMax AI新闻分析完成
+2026-04-21 11:27:21 - news_manager - INFO - app.py:42 - 分析完成: 微博热搜
+2026-04-21 11:27:42 - news_manager - INFO - news_analyzer.py:66 - MiniMax AI新闻分析完成
+2026-04-21 11:27:42 - news_manager - INFO - app.py:42 - 分析完成: 东方财富
+2026-04-21 11:28:47 - news_manager - INFO - news_analyzer.py:66 - MiniMax AI新闻分析完成
+2026-04-21 11:28:47 - news_manager - INFO - app.py:42 - 分析完成: 百度热搜
+2026-04-21 11:28:47 - news_manager - INFO - news_analyzer.py:51 - 开始调用MiniMax AI分析新闻...
+2026-04-21 11:29:08 - news_manager - INFO - news_analyzer.py:66 - MiniMax AI新闻分析完成
+2026-04-21 11:35:13 - news_manager - INFO - app.py:135 - 启动新闻机器人 (东方财富)
+2026-04-21 11:35:13 - news_manager - INFO - bot.py:41 - 企业微信机器人已启动
+2026-04-21 11:35:13 - news_manager - INFO - app.py:141 - 企业微信长连接已启动
+2026-04-21 11:35:14 - news_manager - INFO - bot.py:72 - WebSocket已连接
+2026-04-21 11:35:14 - news_manager - INFO - bot.py:73 - 认证成功
+2026-04-21 11:35:38 - news_manager - INFO - app.py:58 - 触发新闻获取: @每日新闻助手 饭圈八卦
+2026-04-21 11:35:38 - news_manager - INFO - news_crawler.py:53 - 开始并行爬取 8 个来源: ['东方财富', '微博热搜', '百度热搜', '知乎热榜', '36氪', '腾讯新闻', '网易新闻', '新浪财经']
+2026-04-21 11:35:53 - news_manager - INFO - news_crawler.py:55 - 并行爬取完成，获取 8 条新闻
+2026-04-21 11:35:53 - news_manager - INFO - news_analyzer.py:51 - 开始调用MiniMax AI分析新闻...
+2026-04-21 11:35:53 - news_manager - INFO - news_analyzer.py:51 - 开始调用MiniMax AI分析新闻...
+2026-04-21 11:35:53 - news_manager - INFO - news_analyzer.py:51 - 开始调用MiniMax AI分析新闻...
+2026-04-21 11:35:53 - news_manager - INFO - news_analyzer.py:51 - 开始调用MiniMax AI分析新闻...
+2026-04-21 11:36:01 - news_manager - INFO - news_analyzer.py:66 - MiniMax AI新闻分析完成
+2026-04-21 11:36:01 - news_manager - INFO - news_analyzer.py:51 - 开始调用MiniMax AI分析新闻...
+2026-04-21 11:36:06 - news_manager - ERROR - bot.py:104 - 异步发送失败: Reply ack error: errcode=40008, errmsg=invalid message type, hint: [1776742561245182073147490], from ip: 36.21.84.202, more info at https://open.work.weixin.qq.com/devtool/query?e=40008
+2026-04-21 11:36:19 - news_manager - INFO - news_analyzer.py:66 - MiniMax AI新闻分析完成
+2026-04-21 11:36:19 - news_manager - INFO - news_analyzer.py:51 - 开始调用MiniMax AI分析新闻...
+2026-04-21 11:36:24 - news_manager - ERROR - bot.py:104 - 异步发送失败: Reply ack error: errcode=40008, errmsg=invalid message type, hint: [1776742579245182079829575], from ip: 36.21.84.202, more info at https://open.work.weixin.qq.com/devtool/query?e=40008
+2026-04-21 11:36:25 - news_manager - INFO - news_analyzer.py:66 - MiniMax AI新闻分析完成
+2026-04-21 11:36:25 - news_manager - INFO - news_analyzer.py:51 - 开始调用MiniMax AI分析新闻...
+2026-04-21 11:36:28 - news_manager - INFO - news_analyzer.py:66 - MiniMax AI新闻分析完成
+2026-04-21 11:36:28 - news_manager - INFO - news_analyzer.py:51 - 开始调用MiniMax AI分析新闻...
+2026-04-21 11:36:30 - news_manager - ERROR - bot.py:104 - 异步发送失败: Reply ack error: errcode=40008, errmsg=invalid message type, hint: [1776742584245181790901385], from ip: 36.21.84.202, more info at https://open.work.weixin.qq.com/devtool/query?e=40008
+2026-04-21 11:36:33 - news_manager - ERROR - bot.py:104 - 异步发送失败: Reply ack error: errcode=40008, errmsg=invalid message type, hint: [1776742588245182140703894], from ip: 36.21.84.202, more info at https://open.work.weixin.qq.com/devtool/query?e=40008
+2026-04-21 11:36:33 - news_manager - INFO - news_analyzer.py:66 - MiniMax AI新闻分析完成
+2026-04-21 11:36:38 - news_manager - ERROR - bot.py:104 - 异步发送失败: Reply ack error: errcode=40008, errmsg=invalid message type, hint: [1776742593245183626803214], from ip: 36.21.84.202, more info at https://open.work.weixin.qq.com/devtool/query?e=40008
+2026-04-21 11:36:46 - news_manager - INFO - news_analyzer.py:66 - MiniMax AI新闻分析完成
+2026-04-21 11:36:51 - news_manager - ERROR - bot.py:104 - 异步发送失败: Reply ack error: errcode=40008, errmsg=invalid message type, hint: [1776742605245180746283867], from ip: 36.21.84.202, more info at https://open.work.weixin.qq.com/devtool/query?e=40008
+2026-04-21 11:36:52 - news_manager - INFO - news_analyzer.py:66 - MiniMax AI新闻分析完成
+2026-04-21 11:36:55 - news_manager - INFO - news_analyzer.py:66 - MiniMax AI新闻分析完成
+2026-04-21 11:36:55 - news_manager - INFO - news_analyzer.py:51 - 开始调用MiniMax AI分析新闻...
+2026-04-21 11:36:57 - news_manager - ERROR - bot.py:104 - 异步发送失败: Reply ack error: errcode=40008, errmsg=invalid message type, hint: [1776742612245180130707021], from ip: 36.21.84.202, more info at https://open.work.weixin.qq.com/devtool/query?e=40008
+2026-04-21 11:37:00 - news_manager - ERROR - bot.py:104 - 异步发送失败: Reply ack error: errcode=40008, errmsg=invalid message type, hint: [1776742615245182921433276], from ip: 36.21.84.202, more info at https://open.work.weixin.qq.com/devtool/query?e=40008
+2026-04-21 11:37:25 - news_manager - INFO - news_analyzer.py:66 - MiniMax AI新闻分析完成
