@@ -10,21 +10,6 @@ class WeComSender:
     def __init__(self, webhook_url: str = None):
         self.webhook_url = webhook_url
     
-    def send_text(self, content: str, mentioned_list: List[str] = None) -> bool:
-        """发送文本消息"""
-        if not self.webhook_url:
-            logger.error("未配置企业微信Webhook URL")
-            return False
-        
-        payload = {
-            "msgtype": "text",
-            "text": {
-                "content": content,
-                "mentioned_list": mentioned_list or []
-            }
-        }
-        
-        return self._send(payload)
     
     def send_markdown(self, content: str) -> bool:
         """发送Markdown消息"""
@@ -45,45 +30,7 @@ class WeComSender:
         
         return self._send(payload)
     
-    def send_news(self, articles: List[dict]) -> bool:
-        """发送图文消息"""
-        if not self.webhook_url:
-            logger.error("未配置企业微信Webhook URL")
-            return False
-        
-        news_articles = []
-        for article in articles[:8]:  # 限制8条
-            news_articles.append({
-                "title": article.get("title", ""),
-                "description": article.get("description", ""),
-                "url": article.get("url", ""),
-                "picurl": article.get("picurl", "")
-            })
-        
-        payload = {
-            "msgtype": "news",
-            "news": {
-                "articles": news_articles
-            }
-        }
-        
-        return self._send(payload)
-    
-    def send_image(self, base64_content: str, md5: str) -> bool:
-        """发送图片"""
-        if not self.webhook_url:
-            logger.error("未配置企业微信Webhook URL")
-            return False
-        
-        payload = {
-            "msgtype": "image",
-            "image": {
-                "base64": base64_content,
-                "md5": md5
-            }
-        }
-        
-        return self._send(payload)
+
     
     def _send(self, payload: dict) -> bool:
         """发送请求"""
@@ -140,11 +87,11 @@ class WeComAPISender:
     
     def send_text_to_user(self, user_id: str, content: str) -> bool:
         """发送文本消息给指定用户"""
-        return self._send_message(user_id, "text", {"content": content})
+        return self._send_message(user_id, "markdown", {"content": content})
     
     def send_text_to_all(self, content: str) -> bool:
         """发送文本消息给所有用户"""
-        return self._send_message("@all", "text", {"content": content})
+        return self._send_message("@all", "markdown", {"content": content})
     
     def send_markdown_to_user(self, user_id: str, content: str) -> bool:
         """发送Markdown消息给指定用户"""

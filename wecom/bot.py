@@ -118,28 +118,6 @@ class WeComBot:
             logger.error(f"发送Markdown消息失败: {e}")
             return False
     
-    def send_text(self, content: str, chatid: str = None) -> bool:
-        """发送文本消息"""
-        if not self._client or not self._client.is_connected:
-            logger.error("WebSocket未连接")
-            return False
-
-        try:
-            if chatid:
-                self._executor.submit(self._send_async,
-                    self._client.send_message(
-                        chatid=chatid,
-                        body={
-                            "msgtype": "text",
-                            "text": {"content": content}
-                        }
-                    )
-                )
-            return True
-        except Exception as e:
-            logger.error(f"发送文本消息失败: {e}")
-            return False
-    
     @property
     def is_connected(self) -> bool:
         """获取连接状态"""

@@ -191,7 +191,7 @@ def _send_news(chatid: str = None, user_prompt: str = "", task_id: str = None, s
                     res.append(result)
                     completed += 1
                     _update_task_status(task_id, "analyzing", completed=completed, total=len(batches))
-                    wecom_bot.send_text(f"✅ {future_to_batch[future]} ({completed}/{len(batches)})", chatid)
+                    wecom_bot.send_markdown(f"✅ {future_to_batch[future]} ({completed}/{len(batches)})", chatid)
                 except Exception as e:
                     logger.error(f"批次分析失败: {e}")
         
