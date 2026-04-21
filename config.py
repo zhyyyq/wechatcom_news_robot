@@ -1,45 +1,27 @@
 """配置文件"""
 import os
 from dataclasses import dataclass
-from typing import List
 from dotenv import load_dotenv
 
-load_dotenv()  # 加载环境变量
+load_dotenv()
+
 
 @dataclass
 class WeComBotConfig:
-    """企业微信智能机器人配置(长连接)"""
-    bot_id: str = ""   # 企业ID/ CorpID
-    bot_secret: str = ""  # Bot Secret
-    timeout: int = 30  # 超时时间(秒)
-
-
-@dataclass
-class CrawlerConfig:
-    """爬虫配置"""
-    news_sources: List[dict] = None  # 新闻源列表
-    timeout: int = 30  # 请求超时时间(秒)
-    retry_times: int = 3  # 重试次数
-    user_agent: str = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
-
-    def __post_init__(self):
-        if self.news_sources is None:
-            self.news_sources = [
-                {
-                    "name": "微博热搜",
-                    "url": "https://weibo.com/ajax/statuses/hot_band"
-                }
-            ]
+    """企业微信机器人配置"""
+    bot_id: str = ""
+    bot_secret: str = ""
+    timeout: int = 30
 
 
 @dataclass
 class AIConfig:
     """AI配置"""
-    provider: str = "minimax"  # AI提供商: openai, zhipu, moonshot, minimax
-    api_key: str = ""  # API密钥
-    model: str = "MiniMax-Text-01"  # 模型名称
-    base_url: str = "https://api.minimax.chat/v1"  # API地址
-    temperature: float = 0.7  # 生成温度
+    provider: str = "openai"
+    api_key: str = ""
+    model: str = "gpt-4o-mini"
+    base_url: str = "https://api.openai.com/v1"
+    temperature: float = 0.7
 
 
 @dataclass
@@ -49,36 +31,31 @@ class AppConfig:
     port: int = 5000
     debug: bool = False
     secret_key: str = "your-secret-key-change-in-production"
-    log_level: str = "INFO"
+    wecom_bot: WeComBotConfig = None
+    ai: AIConfig = None
+
+    def __post_init__(self):
+        if self.wecom_bot is None:
+            self.wecom_bot = WeComBotConfig(
+                bot_id=os.getenv("WECOM_BOT_ID", ""),
+                bot_secret=os.getenv("WECOM_BOT_SECRET", ""),
+            )
+        if self.ai is None:
+            self.ai = AIConfig(
+                provider=os.getenv("AI_PROVIDER", "openai"),
+                api_key=os.getenv("AI_API_KEY", ""),
+                model=os.getenv("AI_MODEL", "gpt-4o-mini"),
+                base_url=os.getenv("AI_BASE_URL", "https://api.openai.com/v1"),
+            )
 
 
 def load_config():
-    """从环境变量加载配置"""
-    config = AppConfig()
-    
-    # 企业微信Bot配置(长连接)
-    config.wecom_bot = WeComBotConfig(
-        bot_id=os.getenv("WECOM_BOT_ID", ""),
-        bot_secret=os.getenv("WECOM_BOT_SECRET", ""),
-        timeout=int(os.getenv("WECOM_BOT_TIMEOUT", "30"))
+    return AppConfig(
+        host=os.getenv("HOST", "0.0.0.0"),
+        port=int(os.getenv("PORT", "5000")),
+        debug=os.getenv("DEBUG", "False").lower() == "true",
+        secret_key=os.getenv("SECRET_KEY", "your-secret-key-change-in-production"),
     )
-    
-    # 爬虫配置
-    config.crawler = CrawlerConfig(
-        timeout=int(os.getenv("CRAWLER_TIMEOUT", "30")),
-        retry_times=int(os.getenv("CRAWLER_RETRY", "3"))
-    )
-    
-    # AI配置
-    config.ai = AIConfig(
-        provider=os.getenv("AI_PROVIDER", "openai"),
-        api_key=os.getenv("AI_API_KEY", ""),
-        model=os.getenv("AI_MODEL", "gpt-4o-mini"),
-        base_url=os.getenv("AI_BASE_URL", "https://api.openai.com/v1")
-    )
-    
-    return config
 
 
-# 全局配置实例
 config = load_config()

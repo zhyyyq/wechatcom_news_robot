@@ -2,7 +2,7 @@
 import asyncio
 import threading
 import concurrent.futures
-from typing import Callable, Optional, Dict, Any
+from typing import Callable, Optional, Dict
 from dataclasses import dataclass
 
 from aibot import WSClient, WSClientOptions
@@ -26,8 +26,6 @@ class WeComBot:
         self.config = config
         self.message_handler = message_handler
         self._client: Optional[WSClient] = None
-        self._loop: Optional[asyncio.AbstractEventLoop] = None
-        self._thread: Optional[threading.Thread] = None
         self._running = False
         self._executor = concurrent.futures.ThreadPoolExecutor(max_workers=4)
     
@@ -67,11 +65,8 @@ class WeComBot:
         
         self._client = WSClient(options)
         
-        # 注册消息处理器
-        self._client.on("message", self._on_message)
+        # 只注册 message.text，避免重复触发
         self._client.on("message.text", self._on_text_message)
-        self._client.on("event", self._on_event)
-        self._client.on("event.enter_chat", self._on_enter_chat)
         
         # 连接事件
         self._client.on("connected", lambda: logger.info("WebSocket已连接"))
@@ -81,59 +76,23 @@ class WeComBot:
         
         await self._client.connect()
         
-        # 保持运行
         while self._running:
             await asyncio.sleep(1)
     
-    def _on_message(self, frame: Dict):
-        """通用消息处理"""
-        body = frame.get("body", {})
-        msg_type = body.get("msgtype", "")
-        
-        message = {
-            "msg_type": msg_type,
-            "content": "",
-            "from_user": body.get("from", {}).get("userid", ""),
-            "chatid": body.get("chatid", ""),
-            "chattype": body.get("chattype", ""),
-            "frame": frame,
-            "raw": frame
-        }
-        
-        if msg_type == MessageType.Text:
-            message["content"] = body.get("text", {}).get("content", "")
-        elif msg_type == MessageType.Mixed:
-            message["content"] = body.get("mixed", {}).get("content", "")
-        elif msg_type == MessageType.Voice:
-            message["content"] = body.get("voice", {}).get("content", "")
-        
-        self.message_handler(message)
-    
     def _on_text_message(self, frame: Dict):
         """文本消息处理"""
-        self._on_message(frame)
-    
-    def _on_event(self, frame: Dict):
-        """通用事件处理"""
         body = frame.get("body", {})
-        event = body.get("event", {})
-        event_type = event.get("eventtype", "") if isinstance(event, dict) else ""
         
         message = {
-            "msg_type": "event",
-            "event": event_type,
+            "msg_type": body.get("msgtype", ""),
+            "content": body.get("text", {}).get("content", ""),
             "from_user": body.get("from", {}).get("userid", ""),
             "chatid": body.get("chatid", ""),
             "chattype": body.get("chattype", ""),
             "frame": frame,
-            "raw": frame
         }
         
         self.message_handler(message)
-    
-    def _on_enter_chat(self, frame: Dict):
-        """用户进入会话事件"""
-        self._on_event(frame)
     
     def _send_async(self, coro):
         """在线程中执行异步操作"""
@@ -161,8 +120,6 @@ class WeComBot:
                         }
                     )
                 )
-            
-            logger.info("发送Markdown消息成功")
             return True
         except Exception as e:
             logger.error(f"发送Markdown消息失败: {e}")
@@ -185,16 +142,10 @@ class WeComBot:
                         }
                     )
                 )
-            
-            logger.info("发送文本消息成功")
             return True
         except Exception as e:
             logger.error(f"发送文本消息失败: {e}")
             return False
-    
-    def send_markdown_to_user(self, user_id: str, content: str) -> bool:
-        """发送Markdown消息给指定用户"""
-        return self.send_markdown(content, user_id)
     
     @property
     def is_connected(self) -> bool:
