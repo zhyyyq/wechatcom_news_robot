@@ -15,19 +15,6 @@ class WeComBotConfig:
 
 
 @dataclass
-class WeComConfig:
-    """企业微信配置"""
-    corp_id: str = ""  # 企业ID
-    agent_id: str = ""  # 应用AgentID
-    secret: str = ""  # 应用Secret
-    webhook_url: str = ""  # 企业微信群机器人的Webhook地址
-    token: str = ""  # 接收消息的Token
-    encoding_aes_key: str = ""  # 接收消息的EncodingAESKey
-    bot_id: str = "aibXo716_1tIfrwmBzqGvDiuvombf359N8n"  # Bot ID (长连接)
-    bot_secret: str = "19cpuTHRc90clLvTDOLMmY6zMoyzMRiApSyBtxUELH9"  # Bot Secret (长连接)
-
-
-@dataclass
 class CrawlerConfig:
     """爬虫配置"""
     news_sources: List[dict] = None  # 新闻源列表
@@ -58,10 +45,10 @@ class CrawlerConfig:
 @dataclass
 class AIConfig:
     """AI配置"""
-    provider: str = "openai"  # AI提供商: openai, zhipu, moonshot
+    provider: str = "minimax"  # AI提供商: openai, zhipu, moonshot, minimax
     api_key: str = ""  # API密钥
-    model: str = "gpt-4o-mini"  # 模型名称
-    base_url: str = "https://api.openai.com/v1"  # API地址
+    model: str = "MiniMax-Text-01"  # 模型名称
+    base_url: str = "https://api.minimax.chat/v1"  # API地址
     temperature: float = 0.7  # 生成温度
 
 
@@ -78,18 +65,6 @@ class AppConfig:
 def load_config():
     """从环境变量加载配置"""
     config = AppConfig()
-    
-    # 企业微信配置
-    config.wecom = WeComConfig(
-        corp_id=os.getenv("WECOM_CORP_ID", ""),
-        agent_id=os.getenv("WECOM_AGENT_ID", ""),
-        secret=os.getenv("WECOM_SECRET", ""),
-        webhook_url=os.getenv("WECOM_WEBHOOK_URL", ""),
-        token=os.getenv("WECOM_TOKEN", ""),
-        encoding_aes_key=os.getenv("WECOM_ENCODING_AES_KEY", ""),
-        bot_id=os.getenv("WECOM_BOT_ID", ""),
-        bot_secret=os.getenv("WECOM_BOT_SECRET", "")
-    )
     
     # 企业微信Bot配置(长连接)
     config.wecom_bot = WeComBotConfig(
