@@ -25,13 +25,8 @@ def handle_message(msg: dict):
     """处理企业微信消息"""
     content = msg.get("content", "").strip().lower()
     chatid = msg.get("chatid", "")
-    
-    trigger = ["新闻", "日报", "资讯", "今日", "news", "daily"]
-    if not any(k in content for k in trigger):
-        return
-    
     logger.info(f"触发新闻获取: {content}")
-    wecom_bot.send_text("收到！正在获取东方财富新闻...", chatid)
+    wecom_bot.send_markdown("收到！正在获取财富新闻...", chatid)
     threading.Thread(target=_send_news, kwargs={"chatid": chatid}, daemon=True).start()
 
 
@@ -39,11 +34,9 @@ def _send_news(chatid: str = None):
     news = crawl()
     if news:
         # 使用AI分析新闻
-        if analyzer:
-            report = analyzer.analyze_news(news[0].content)
-            wecom_bot.send_markdown(report[:4000], chatid)
-        else:
-            wecom_bot.send_markdown(news[0].content[:4000], chatid)
+        report = analyzer.analyze_news(news[0].content)
+        wecom_bot.send_markdown(report, chatid)
+
 
 
 @app.route("/")

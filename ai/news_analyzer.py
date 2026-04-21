@@ -1,4 +1,4 @@
-"""AI新闻分析模块"""
+t"""AI新闻分析模块"""
 import json
 from typing import Optional, List
 from openai import OpenAI
@@ -59,8 +59,9 @@ class NewsAnalyzer:
                 temperature=self.temperature,
                 max_tokens=2000
             )
-            
+            # drop think
             result = response.choices[0].message.content
+            result = result[result.find("</think>") + len("</think>"):] if "</think>" in result else result
             logger.info("AI新闻分析完成")
             return result
             
