@@ -814,3 +814,5 @@ Choice数据
 2026-04-21 14:33:25 - news_manager - ERROR - bot.py:104 - 异步发送失败: Reply ack error: errcode=44004, errmsg=empty content, hint: [1776753200245180286769138], from ip: 36.21.84.202, more info at https://open.work.weixin.qq.com/devtool/query?e=44004
 2026-04-21 14:33:34 - news_manager - INFO - news_analyzer.py:67 - MiniMax AI新闻分析完成
 2026-04-21 14:33:34 - news_manager - INFO - news_analyzer.py:52 - 开始调用MiniMax AI分析新闻...
+2026-04-21 14:33:39 - news_manager - ERROR - bot.py:104 - 异步发送失败: Reply ack error: errcode=44004, errmsg=empty content, hint: [1776753214245181033363364], from ip: 36.21.84.202, more info at https://open.work.weixin.qq.com/devtool/query?e=44004
+2026-04-21 14:34:01 - news_manager - INFO - news_analyzer.py:67 - MiniMax AI新闻分析完成
